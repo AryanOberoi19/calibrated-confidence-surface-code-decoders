@@ -21,3 +21,6 @@ venv/
 
 # run logs
 logs/
+
+# cache bundles for the Zenodo deposit (scripts/make_cache_bundle.sh)
+dist/
