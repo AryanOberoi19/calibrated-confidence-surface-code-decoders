@@ -39,6 +39,14 @@ python -m pytest -q
 
 Details: `docs/environment.md` (setup) and `docs/data.md` (dataset).
 
+## Reproduce the results
+
+```bash
+bash scripts/reproduce_paper.sh
+```
+
+Regenerates every table and figure in `results/` from the per-shot cache and Google's archive, then compares each file with the committed one. Inputs, steps and the comparison rules: `docs/reproduce.md`. Exact package versions: `requirements.lock`. How to cite: `CITATION.cff`.
+
 ## Layout
 
 ```

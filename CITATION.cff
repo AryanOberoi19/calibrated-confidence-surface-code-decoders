@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Calibrated confidence and certified abort thresholds for surface-code decoders on Google's Willow data"
+type: software
+authors:
+  - family-names: Oberoi
+    given-names: Aryan
+repository-code: "https://github.com/AryanOberoi19/calibrated-confidence-surface-code-decoders"
+keywords:
+  - quantum error correction
+  - surface code
+  - decoder calibration
+  - Learn then Test
+references:
+  - type: dataset
+    title: 'Data for "Quantum error correction below the surface code threshold"'
+    authors:
+      - name: Google Quantum AI
+    version: 1.0.0
+    doi: 10.5281/zenodo.13273331

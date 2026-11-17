@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the locked packages, without torch (tests/test_learned.py is skipped)
+        run: |
+          grep -vE '^torch==' requirements.lock > "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install --upgrade pip
+          python -m pip install -r "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install -e . --no-deps
+      - name: Run the tests (synthetic fixtures only; no raw data needed)
+        run: python -m pytest -q -rs

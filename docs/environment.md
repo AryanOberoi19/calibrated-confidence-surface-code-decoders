@@ -44,7 +44,7 @@ git commit -m "Initial skeleton"
 
 Used for the arXiv v1 work: a Linux aarch64 VM on this Mac (4 cores, 3 GB RAM) with CPython 3.12.15 installed by `uv`, and the packages of `requirements.txt` at their pinned versions. `pymatching` 2.4.0 has no Linux aarch64 wheel and builds from source.
 
-`torch` is not installed there: download.pytorch.org is not reachable from the VM, and the PyPI aarch64 wheel pulls about twenty CUDA packages that do not fit on the VM's disk. So `tests/test_learned.py` is skipped (35 passed, 1 skipped, instead of 37 passed), and `scripts/m3_learned.py` cannot run there. The arXiv v1 plan does not retrain the learned decoder; its cached scores are used as they are. Run the full suite on macOS with the `.venv` above to get all 37.
+`torch` is not installed there: download.pytorch.org is not reachable from the VM, and the PyPI aarch64 wheel pulls about twenty CUDA packages that do not fit on the VM's disk. So `tests/test_learned.py` is skipped there (every other test passes), and `scripts/m3_learned.py` cannot run there. The arXiv v1 plan does not retrain the learned decoder; its cached scores are used as they are. Run the full suite on macOS with the `.venv` above to include the learned-decoder test.
 
 Regression against the CSVs committed from macOS (tag `v0.1.0`), rerun on 17 November 2026:
 
@@ -56,3 +56,12 @@ Regression against the CSVs committed from macOS (tag `v0.1.0`), rerun on 17 Nov
 | `results/m5_calibration.csv` | keys identical; 3,052 of 8,032 rows differ (2,987 Platt, 65 isotonic). Largest absolute differences: ece 6.7e-7, nll 4.5e-7. |
 
 Cause: floating-point differences between the macOS arm64 and Linux aarch64 builds, mostly in the iterative Platt and temperature fits and in summation order. No certificate, keep fraction, count or exceedance flag changes. The committed macOS files are kept.
+
+## Locked versions (18 November 2026)
+
+`requirements.lock` pins every package of the macOS `.venv` (CPython 3.12.13, 63 packages); `requirements.txt` pins only the direct dependencies. The Linux VM has the same versions of every package in `requirements.txt`. It differs in dependencies of dependencies: 16 have newer versions there (for example certifi, fonttools, starlette, python-dateutil), `tzdata` and `watchdog` are added, and torch and its dependencies are absent. On Linux x86_64 the lock resolves unchanged except that streamlit adds `watchdog`; `sinter` is built from its source package because it has no wheel.
+
+The GitHub workflow `.github/workflows/tests.yml` installs the lock without torch and runs the tests on every push. No test needs the raw archive: the loader tests build a small synthetic archive (`tests/synthetic.py`).
+
+Reproducing the committed results: `docs/reproduce.md`.
+
