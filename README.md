@@ -47,6 +47,10 @@ bash scripts/reproduce_paper.sh
 
 Regenerates every table and figure in `results/` from the per-shot cache and Google's archive, then compares each file with the committed one. Inputs, steps and the comparison rules: `docs/reproduce.md`. Exact package versions: `requirements.lock`. How to cite: `CITATION.cff`.
 
+## Licence
+
+Code: MIT (`LICENSE`). Derived data and figures (`results/`, `splits/`, `app/data/`): CC BY 4.0 (`LICENSE-data.md`), derived from Google Quantum AI's dataset (Zenodo [10.5281/zenodo.13273331](https://doi.org/10.5281/zenodo.13273331), CC BY 4.0).
+
 ## Layout
 
 ```
