@@ -159,3 +159,7 @@ eaSig,m6_early_abort.csv,rule == 'early_abort' and certified == 1,sig_exceed,sum
 orderXoneSig,p1_shot_order.csv,bh_x1 < 0.05,,count,,,{},appendix A2
 orderXtwoSig,p1_shot_order.csv,bh_x2 < 0.05,,count,,,{},appendix A2
 orderXoneRatio,p1_shot_order.csv,,ratio_x1,median,,,{:.1f},appendix A2
+ltCertDthreeLong,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and distance == 3 and rounds >= 30 and keep == keep,,count,,,{},sec5 C3
+nDthreeLong,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and distance == 3 and rounds >= 30,,count,,,{},sec5 C3
+shiftPatchKeepC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'keep_fraction' and certified == 1 and axis == 'patch' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftSimKeepC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'keep_fraction' and certified == 1 and axis == 'sim' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4

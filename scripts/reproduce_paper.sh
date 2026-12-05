@@ -60,6 +60,7 @@ step_compare() {
   [ -e "$STAMP" ] || { echo "run the start step first"; exit 1; }
   # shellcheck disable=SC2086
   run scripts/compare_results.py --since "$(cat "$STAMP")" --skip $RAW_ONLY
+  [ -e paper/claims.csv ] && run scripts/paper_numbers.py --check
 }
 
 ALL="m1 m4 m5 m6 p1 p2 p3 p4 p5 p6 p7"
