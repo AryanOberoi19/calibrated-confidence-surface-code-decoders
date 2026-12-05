@@ -1,0 +1,7 @@
+\section{Shot order}\label{app:order}
+
+The binomial p-value assumes independent shots. For each experiment, in file order, we tested whether the mean number of detection events per shot varies across 50 blocks of 1{,}000 shots more than a random ordering would give (permutation test, 2{,}000 permutations), and the same for the decoder-error indicator. Detection counts show block structure in \orderXoneSig{} of \nExpAll{} experiments (median ratio of the observed variance of block means to its permutation mean: \orderXoneRatio); the decoder-error indicator in \orderXtwoSig. Most of the structure in the detection counts is a step between the ten initialization-bitstring blocks of a file, with drift within blocks only at 30 or more rounds; decoder errors show little of either. \todo{macros for the between- and within-block decomposition (results/p1b\_bitstring\_blocks.csv).}
+
+\section{Learned decoder}\label{app:learned}
+
+\todo{Architecture and training: pretraining on shots simulated from each experiment's RL-optimized DEM; fine-tuning on 13{,}500 Train shots per experiment with 1{,}500 to choose the epoch; 5{,}000 Train shots left unseen for calibrators and thresholds. Details from scripts/m3\_learned.py.}

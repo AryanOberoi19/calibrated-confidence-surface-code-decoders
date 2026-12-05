@@ -1,0 +1,40 @@
+% Build: pdflatex main && pdflatex main   (numbers.tex is generated: python scripts/paper_numbers.py)
+\documentclass[aps,pra,twocolumn,superscriptaddress]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}{../results/}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\input{numbers}
+
+\begin{document}
+
+% Working title; the title is Aryan's decision (plan A11).
+\title{Certified abort thresholds for surface-code decoders: guarantees and their limits on Willow data}
+\author{Aryan Oberoi}
+\email{aryanoberoi1909@gmail.com}
+% Affiliation: to be decided (plan A13).
+
+\begin{abstract}
+\todo{Abstract: written last, from the claims table.}
+\end{abstract}
+
+\maketitle
+
+\input{sec1_intro}
+\input{sec2_background}
+\input{sec3_related}
+\input{sec4_method}
+\input{sec5_results}
+\input{sec6_discussion}
+
+\appendix
+\input{appendix}
+
+\input{refs}
+
+\end{document}

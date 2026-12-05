@@ -1,0 +1,12 @@
+\section{Discussion}\label{sec:discussion}
+% Outline (draft after sections 4 and 5):
+% - Practice: a certified cutoff needs labelled shots from the same run; the budget (Sec. V C) says how many.
+% - Limitations: per-experiment guarantee; exchangeability of Calibrate and Test shots (shot order carries
+%   structure; blocked split held); d = 7 RL prior possibly fitted on d = 7 data (dataset authors asked);
+%   uncorrelated MWPM gap; one device and one dataset.
+% - What a portable certificate would need: a label-free shift monitor, covariate-shift weighting, or a
+%   recalibration window (qcal's cross-acquisition result on the 72-qubit data agrees with C4 on a time axis).
+
+\emph{Early abort.} The same certificate applies to a decision taken part-way through a run. In an extension of this work, early-abort policies learned on Train by Q-iteration and certified by Learn-then-Test on Calibrate held on Test: none of \eaCert{} certified (experiment, $\alpha$) cells significantly exceeded $\alpha$ (\eaSig{} cells). The gain in kept shots per round of hardware time was confined to $d=3$ at 30 and 50 rounds \todo{macro: gain}, and the policies were not part of the robustness checks of Sec.~\ref{sec:robust}, so we report them only as an extension. Eickbusch \emph{et al.}~\cite{eickbusch2026} stop syndrome extraction early on the complementary gap in Willow stability experiments, with a threshold tuned in-sample and checked on a held-out half of the shots; to our knowledge a certified early-abort policy on hardware data has not been reported before \todo{search date}.
+
+\todo{Rest of the discussion to be drafted from the outline above.}

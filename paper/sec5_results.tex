@@ -1,0 +1,78 @@
+\section{Results}\label{sec:results}
+
+\subsection{Raw confidence is overconfident; recalibration removes most of it}\label{sec:c1}
+
+Table~\ref{tab:ece} gives the calibration error of the MWPM gap on Test. The raw probabilities are overconfident at every distance and under both priors: under the RL-optimized prior the ECE at $d=3$ falls from \eceRawRlDthree{} to \eceIsoRlDthree{} (in units of $10^{-3}$) after isotonic recalibration on Train, and under the SI1000 prior from \eceRawSiDthree{} to \eceIsoSiDthree. The raw error is larger under the SI1000 prior at every distance, so part of the miscalibration comes from the noise model rather than from approximate inference. That the uncorrelated matching gap is poorly calibrated is known from simulation~\cite{dentelski2026}; we report it here as context for what follows, which does not depend on calibration.
+
+\begin{table}[t]
+\caption{\label{tab:ece}Expected calibration error ($\times10^{-3}$) of the MWPM gap on Test, mean over experiments with $r\in\{10,30,50\}$. Calibrators fitted on Train.}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+Prior & Calibrator & $d=3$ & $d=5$ & $d=7$\\
+\colrule
+RL-optimized & raw & \eceRawRlDthree & \eceRawRlDfive & \eceRawRlDseven\\
+ & Platt & \ecePlattRlDthree & \ecePlattRlDfive & \ecePlattRlDseven\\
+ & isotonic & \eceIsoRlDthree & \eceIsoRlDfive & \eceIsoRlDseven\\
+SI1000 & raw & \eceRawSiDthree & \eceRawSiDfive & \eceRawSiDseven\\
+ & Platt & \ecePlattSiDthree & \ecePlattSiDfive & \ecePlattSiDseven\\
+ & isotonic & \eceIsoSiDthree & \eceIsoSiDfive & \eceIsoSiDseven\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Certified thresholds hold; uncertified rules do not}\label{sec:c2}
+
+Table~\ref{tab:rules} compares the four rules on all \nExpMain{} experiments (MWPM gap, RL-optimized prior). Among the experiments where Learn-then-Test certified a threshold, the Test error among kept shots never significantly exceeded $\alpha$, at any of the five values. Trusting the raw probabilities fails badly: the rule selects a threshold in more experiments, and the Test error significantly exceeds $\alpha$ in \rawSigA\% to \rawSigE\% of them. The plug-in rule, which takes no statistical margin, exceeds $\alpha$ in \plugExcC\% of its selected experiments at $\alpha=10^{-2}$ and significantly so in up to \plugSigA\% (at $\alpha=10^{-3}$). Platt-calibrated probabilities do much better than raw ones but still exceed $\alpha$ significantly in up to \plattSigC\% of experiments.
+
+\begin{table*}[t]
+\caption{\label{tab:rules}Abort thresholds on Test, MWPM gap, RL-optimized prior, \nExpMain{} experiments. Sel.: experiments where the rule found a threshold (for Learn-then-Test: certified). Exc.: share of selected experiments whose Test error among kept shots is above $\alpha$. Sig.: share whose one-sided 95\% Clopper--Pearson lower bound is above $\alpha$. Kept: mean fraction of Test shots kept, over selected experiments. Shares in percent.}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccccc}
+ & \multicolumn{4}{c}{Learn-then-Test} & \multicolumn{2}{c}{Plug-in} & \multicolumn{2}{c}{Raw $q$} & \multicolumn{2}{c}{Platt $q$}\\
+$\alpha$ & Sel. & Kept & Exc. & Sig. & Sel. & Sig. & Sel. & Sig. & Sel. & Sig.\\
+\colrule
+$10^{-3}$ & \ltSelA & \ltKeptA & \ltExcA & \ltSigA & \plugSelA & \plugSigA & \rawSelA & \rawSigA & \plattSelA & \plattSigA\\
+$3\times10^{-3}$ & \ltSelB & \ltKeptB & \ltExcB & \ltSigB & \plugSelB & \plugSigB & \rawSelB & \rawSigB & \plattSelB & \plattSigB\\
+$10^{-2}$ & \ltSelC & \ltKeptC & \ltExcC & \ltSigC & \plugSelC & \plugSigC & \rawSelC & \rawSigC & \plattSelC & \plattSigC\\
+$3\times10^{-2}$ & \ltSelD & \ltKeptD & \ltExcD & \ltSigD & \plugSelD & \plugSigD & \rawSelD & \rawSigD & \plattSelD & \plattSigD\\
+$10^{-1}$ & \ltSelE & \ltKeptE & \ltExcE & \ltSigE & \plugSelE & \plugSigE & \rawSelE & \rawSigE & \plattSelE & \plattSigE\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{m4_guarantees.png}
+\caption{\label{fig:rules}Test error among kept shots relative to $\alpha$, by rule. \todo{Figure to be redrawn for the paper (style and panel layout); currently the course-report version.}}
+\end{figure}
+
+\emph{Validity over calibration draws.} In the bootstrap world (Sec.~\ref{sec:robust}), over \nValCells{} (experiment, score, prior, $\alpha$) cells, the largest violation rate of Learn-then-Test was \ltMaxViol, below the bound $0.05+3\sqrt{0.05\times0.95/2000}\approx0.065$ that allows for sampling noise in 2{,}000 draws; \ltFlagged{} cells needed a rerun. The plug-in rule's violation rate reached \plugMaxViol, as expected wherever a candidate threshold's risk lies just above $\alpha$. Over 200 repeated Calibrate/Test splits, the committed split is typical of the others \todo{macro: committed split inside the 5th to 95th percentile range in 236 of 240 table cells}.
+
+\emph{Statistical baselines.} All three certified baselines also respect the bound: their largest violation rates in the bootstrap world are \bonfMaxViol{} (Bonferroni), \sgrMaxViol{} (SGR) and \hbMaxViol{} (Hoeffding--Bentkus). None certifies more experiments than fixed-sequence testing with the exact binomial p-value: at $\alpha=10^{-2}$ they certify \bonfBaseCert, \sgrBaseCert{} and \hbBaseCert{} experiments against \ltBaseCert. \todo{macro: paired difference in kept fraction against Learn-then-Test on experiments both certify.}
+
+\emph{Later shots.} With the blocked split, where the threshold is calibrated on earlier shots of a file and tested on later ones, the share of certified experiments with significant exceedance is at most \blockedLtMaxSig\% in every (score, prior, $\alpha$) cell, against at most \randomLtMaxSig\% with the random split. File order carries structure in the detection counts, mostly as steps between initialization-bitstring blocks (Appendix~\ref{app:order}), so this split changes both the acquisition time and the initialization bitstring; it is not a pure test over time.
+
+\emph{Confirmatory run on untouched data.}\label{sec:confirmres} On the \nExpHeld{} experiments at $r=13$, analysed once after the preregistration was public, Learn-then-Test certified \confLtCertA, \confLtCertB, \confLtCertC, \confLtCertD{} and \confLtCertE{} experiments at the five $\alpha$ values, with \confLtSigAll{} significant exceedances in total (prediction: at most two per $\alpha$; confirmed). Trusting the raw probabilities exceeded $\alpha$ significantly in \confRawSigA, \confRawSigB, \confRawSigC{} and \confRawSigD{} of the \nExpHeld{} experiments for $\alpha\le3\times10^{-2}$, but in \confRawSigE{} at $\alpha=10^{-1}$; the prediction ``more than half'' therefore failed at the largest $\alpha$, and the failure of uncertified trust is stated per $\alpha$ throughout.
+
+\subsection{The price of the certificate and the calibration budget}\label{sec:c3}
+
+At $\alpha=10^{-2}$, Learn-then-Test keeps on average a fraction \ltKeptC{} of the Test shots in the \ltSelC{} experiments it certifies, and the plug-in rule \plugKeptC{} in its \plugSelC{} \todo{replace with the paired comparison on experiments both rules select}. What limits certification is the number of labelled shots: at $\alpha=10^{-2}$ no $d=3$ experiment with 30 or more rounds is certified (\ltCertDthreeLong{} of \nDthreeLong), because a threshold must discard most shots to reach that error rate and too few kept Calibrate shots remain to certify it.
+
+The budget turns this into a requirement (Fig.~\ref{fig:budget}). To certify $\alpha=10^{-3}$ with probability one half at $r=10$ (MWPM gap, RL-optimized prior), about \budgetDthree{} labelled calibration shots are needed at $d=3$, \budgetDfive{} at $d=5$ and \budgetDseven{} at $d=7$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{p7_budget.png}
+\caption{\label{fig:budget}Labelled calibration shots needed to certify $\alpha$ with probability one half, by distance and round count; open markers are lower bounds from the zero-error bound. \todo{Figure to be restyled.}}
+\end{figure}
+
+\subsection{Certificates do not transfer}\label{sec:c4}
+
+A threshold certified on one experiment and used on another loses its guarantee on every axis we tested. At $\alpha=10^{-2}$ (MWPM gap, RL-optimized prior, the threshold moved as is), the share of certified pairs whose target Test error is significantly above $\alpha$ after Benjamini--Hochberg correction is \shiftPatchC\% across patches, \shiftBasisC\% across bases, \shiftPooledC\% from pooled patches and \shiftSimC\% from simulation to hardware, against \shiftSameC\% in distribution; at $\alpha=10^{-1}$ the shares are \shiftPatchE\%, \shiftBasisE\%, \shiftPooledE\% and \shiftSimE\%. \todo{macros: 90\% cluster-bootstrap intervals and leave-one-source-patch-out ranges.} Moving the certified keep fraction instead of the threshold does not help: the shares are \shiftPatchKeepC\% across patches and \shiftSimKeepC\% from simulation at $\alpha=10^{-2}$.
+
+The cause is visible without any threshold. The permutation test rejects equal error-versus-keep curves for \exchPatch\% of patch pairs, \exchBasis\% of basis pairs and \exchSim\% of simulation pairs, and for \exchSame\% of Calibrate--Test pairs within one experiment.
+
+The preregistered run confirms the patch result on untouched data at $d=3$: patch transfer fails in \confFailDthree\% of \confPairsDthree{} ordered pairs at $\alpha=10^{-1}$, against none in distribution \todo{macro: interval}. At $d=5$ it fails in \confFailDfive\% of \confPairsDfive{} pairs, which we stated in advance was likely underpowered.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{p5_shift.png}
+\caption{\label{fig:shift}Share of certified source--target pairs failing on the target, by shift axis, with 90\% cluster-bootstrap intervals. \todo{Figure to be restyled.}}
+\end{figure}
