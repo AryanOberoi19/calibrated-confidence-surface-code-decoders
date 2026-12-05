@@ -1,0 +1,161 @@
+macro,source,query,column,agg,by,scale,fmt,note
+nExpAll,m1_baselines.csv,,key,nunique,,,{},sec4 data
+nExpMain,m4_guarantees.csv,,key,nunique,,,{},sec4 data
+nExpHeld,p6_confirmatory_r13.csv,,key,nunique,,,{},sec4 data
+eceRawRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceRawRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceRawRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceRawSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'raw' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceRawSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'raw' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceRawSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'raw' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ecePlattRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'platt' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ecePlattRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'platt' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ecePlattRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'platt' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ecePlattSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'platt' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ecePlattSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'platt' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ecePlattSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'platt' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceIsoRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceIsoRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceIsoRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceIsoSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceIsoSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceIsoSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+ltSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
+ltExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+ltSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+ltKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plugSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
+plugExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plugSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plugKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+rawSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
+rawExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+rawSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+rawKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.001 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plattSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
+plattExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plattSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plattKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.001 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
+ltExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+ltSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+ltKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plugSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
+plugExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plugSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plugKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+rawSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
+rawExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+rawSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+rawKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.003 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plattSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
+plattExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plattSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plattKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.003 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
+ltExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+ltSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+ltKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plugSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
+plugExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plugSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plugKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+rawSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
+rawExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+rawSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+rawKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.01 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plattSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
+plattExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plattSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plattKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.01 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
+ltExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+ltSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+ltKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plugSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
+plugExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plugSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plugKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+rawSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
+rawExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+rawSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+rawKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.03 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plattSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
+plattExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plattSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plattKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.03 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
+ltExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+ltSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+ltKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plugSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
+plugExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plugSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plugKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+rawSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
+rawExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+rawSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+rawKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_raw' and alpha == 0.1 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+plattSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
+plattExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
+plattSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
+plattKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'naive_platt' and alpha == 0.1 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+blockedLtMaxSig,p2_blocked.csv,split == 'blocked' and rule == 'ltt' and keep == keep,sig_exceed,max:mean,"method,prior,alpha",100,{:.1f},sec5 A3
+randomLtMaxSig,p2_blocked.csv,split == 'random' and rule == 'ltt' and keep == keep,sig_exceed,max:mean,"method,prior,alpha",100,{:.1f},sec5 A3
+nValCells,p3_validity_bootstrap.csv,rule == 'ltt',,count,,,"{:,.0f}",sec5 A4
+ltMaxViol,p3_validity_bootstrap.csv,rule == 'ltt',rate,max,,,{:.4f},sec5 A4/A5
+plugMaxViol,p3_validity_bootstrap.csv,rule == 'plugin',rate,max,,,{:.3f},sec5 A4/A5
+bonfMaxViol,p3_validity_bootstrap.csv,rule == 'bonferroni',rate,max,,,{:.4f},sec5 A4/A5
+sgrMaxViol,p3_validity_bootstrap.csv,rule == 'sgr',rate,max,,,{:.4f},sec5 A4/A5
+hbMaxViol,p3_validity_bootstrap.csv,rule == 'ltt_hb',rate,max,,,{:.4f},sec5 A4/A5
+ltFlagged,p3_validity_bootstrap.csv,rule == 'ltt',flagged,sum,,,{},sec5 A4
+ltBaseCert,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'ltt' and keep == keep,,count,,,{},sec5 A5
+ltBaseKept,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'ltt' and keep == keep,kept_frac,mean,,,{:.2f},sec5 A5
+bonfBaseCert,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'bonferroni' and keep == keep,,count,,,{},sec5 A5
+bonfBaseKept,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'bonferroni' and keep == keep,kept_frac,mean,,,{:.2f},sec5 A5
+sgrBaseCert,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'sgr' and keep == keep,,count,,,{},sec5 A5
+sgrBaseKept,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'sgr' and keep == keep,kept_frac,mean,,,{:.2f},sec5 A5
+hbBaseCert,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'ltt_hb' and keep == keep,,count,,,{},sec5 A5
+hbBaseKept,p4_baselines.csv,method == 'mwpm_gap' and prior == 'rl' and alpha == 0.01 and rule == 'ltt_hb' and keep == keep,kept_frac,mean,,,{:.2f},sec5 A5
+shiftSameC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'same' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftSameE,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'same' and alpha == 0.1,bh_fail,mean,,100,{:.1f},sec5 C4
+exchSame,p5_exchangeability.csv,method == 'mwpm_gap' and prior == 'rl' and axis == 'same',reject,mean,,100,{:.0f},sec5 C4
+shiftPatchC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'patch' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftPatchE,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'patch' and alpha == 0.1,bh_fail,mean,,100,{:.1f},sec5 C4
+exchPatch,p5_exchangeability.csv,method == 'mwpm_gap' and prior == 'rl' and axis == 'patch',reject,mean,,100,{:.0f},sec5 C4
+shiftBasisC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'basis' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftBasisE,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'basis' and alpha == 0.1,bh_fail,mean,,100,{:.1f},sec5 C4
+exchBasis,p5_exchangeability.csv,method == 'mwpm_gap' and prior == 'rl' and axis == 'basis',reject,mean,,100,{:.0f},sec5 C4
+shiftPooledC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'pooled' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftPooledE,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'pooled' and alpha == 0.1,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftSimC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'sim' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+shiftSimE,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and axis == 'sim' and alpha == 0.1,bh_fail,mean,,100,{:.1f},sec5 C4
+exchSim,p5_exchangeability.csv,method == 'mwpm_gap' and prior == 'rl' and axis == 'sim',reject,mean,,100,{:.0f},sec5 C4
+confLtCertA,p6_confirmatory_r13.csv,rule == 'ltt' and alpha == 0.001 and keep == keep,,count,,,{},sec5 A7
+confRawSelA,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.001 and keep == keep,,count,,,{},sec5 A7
+confRawSigA,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.001 and keep == keep,sig_exceed,sum,,,{},sec5 A7
+confLtCertB,p6_confirmatory_r13.csv,rule == 'ltt' and alpha == 0.003 and keep == keep,,count,,,{},sec5 A7
+confRawSelB,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.003 and keep == keep,,count,,,{},sec5 A7
+confRawSigB,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.003 and keep == keep,sig_exceed,sum,,,{},sec5 A7
+confLtCertC,p6_confirmatory_r13.csv,rule == 'ltt' and alpha == 0.01 and keep == keep,,count,,,{},sec5 A7
+confRawSelC,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.01 and keep == keep,,count,,,{},sec5 A7
+confRawSigC,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.01 and keep == keep,sig_exceed,sum,,,{},sec5 A7
+confLtCertD,p6_confirmatory_r13.csv,rule == 'ltt' and alpha == 0.03 and keep == keep,,count,,,{},sec5 A7
+confRawSelD,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.03 and keep == keep,,count,,,{},sec5 A7
+confRawSigD,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.03 and keep == keep,sig_exceed,sum,,,{},sec5 A7
+confLtCertE,p6_confirmatory_r13.csv,rule == 'ltt' and alpha == 0.1 and keep == keep,,count,,,{},sec5 A7
+confRawSelE,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.1 and keep == keep,,count,,,{},sec5 A7
+confRawSigE,p6_confirmatory_r13.csv,rule == 'naive_raw' and alpha == 0.1 and keep == keep,sig_exceed,sum,,,{},sec5 A7
+confLtSigAll,p6_confirmatory_r13.csv,rule == 'ltt' and keep == keep,sig_exceed,sum,,,{},sec5 A7
+confPairsDthree,p6_confirmatory_r13_pairs.csv,axis == 'patch' and distance == 3 and alpha == 0.1 and transfer == 'threshold',,count,,,{},sec5 A7
+confFailDthree,p6_confirmatory_r13_pairs.csv,axis == 'patch' and distance == 3 and alpha == 0.1 and transfer == 'threshold',fail,mean,,100,{:.1f},sec5 A7
+confPairsDfive,p6_confirmatory_r13_pairs.csv,axis == 'patch' and distance == 5 and alpha == 0.1 and transfer == 'threshold',,count,,,{},sec5 A7
+confFailDfive,p6_confirmatory_r13_pairs.csv,axis == 'patch' and distance == 5 and alpha == 0.1 and transfer == 'threshold',fail,mean,,100,{:.1f},sec5 A7
+budgetDthree,p7_budget.csv,method == 'mwpm_gap' and prior == 'rl' and rounds == 10 and alpha == 0.001 and distance == 3,cal_needed,min,,,"{:,.0f}",sec5 C3
+budgetDfive,p7_budget.csv,method == 'mwpm_gap' and prior == 'rl' and rounds == 10 and alpha == 0.001 and distance == 5,cal_needed,min,,,"{:,.0f}",sec5 C3
+budgetDseven,p7_budget.csv,method == 'mwpm_gap' and prior == 'rl' and rounds == 10 and alpha == 0.001 and distance == 7,cal_needed,min,,,"{:,.0f}",sec5 C3
+eaCert,m6_early_abort.csv,rule == 'early_abort' and certified == 1,,count,,,{},sec7 C5
+eaSig,m6_early_abort.csv,rule == 'early_abort' and certified == 1,sig_exceed,sum,,,{},sec7 C5
+orderXoneSig,p1_shot_order.csv,bh_x1 < 0.05,,count,,,{},appendix A2
+orderXtwoSig,p1_shot_order.csv,bh_x2 < 0.05,,count,,,{},appendix A2
+orderXoneRatio,p1_shot_order.csv,,ratio_x1,median,,,{:.1f},appendix A2
