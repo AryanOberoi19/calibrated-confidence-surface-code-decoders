@@ -1,11 +1,17 @@
 \section{Introduction}\label{sec:intro}
-% Outline (draft after sections 4 and 5):
-% 1. Postselection on decoder confidence lowers the logical error rate of kept shots; in practice the cutoff is
-%    chosen from point estimates on the same data.
-% 2. What a certificate adds: a threshold whose error among kept shots is at most alpha with probability at
-%    least 1 - delta, with its conditions (exchangeability, score and grid frozen, per experiment).
-% 3. Contributions: C2 (certified thresholds hold on all 392 experiments, validated over draws, against
-%    baselines, on later shots and in a preregistered run on untouched data), C3 (price and calibration budget),
-%    C4 (certificates fail under shift; exchangeability itself rejected). C1 as context; C5 as an extension.
-% 4. Code and results public since 24 September 2026 (repository link); "to our knowledge" with the search date.
-\todo{Introduction to be drafted.}
+
+Quantum error correction protects a logical qubit by measuring stabilizers repeatedly and decoding the resulting detection events. Many uses of an error-corrected qubit do not need every shot. Magic-state preparation keeps only the attempts that pass a check~\cite{bombin2024,gidney2024cultivation}, and error mitigation on logical circuits discards or reweights shots the decoder is unsure of~\cite{smith2024mitigating,dinca2025}. Postselecting on a decoder's confidence, such as the logical gap of matching~\cite{bombin2024,gidney2023yoked,meister2024}, lowers the logical error rate of the shots that are kept at the price of the shots that are discarded, and the gain can grow with code distance~\cite{chen2025postselection}. Whoever runs such a protocol has to choose the cutoff, and the number that matters is the logical error rate among the kept shots.
+
+In practice the cutoff is chosen from point estimates: sweep a threshold, measure the error rate among kept shots on the data at hand, and take the loosest threshold that looks good enough, perhaps checked on a held-out half of the shots~\cite{eickbusch2026}. Such a choice says nothing quantitative about the error rate of the cutoff once it is used, and choosing the loosest threshold that looks good favours thresholds whose estimate happens to be low. The decoder's own probability of error is no substitute: on hardware data it is miscalibrated (Sec.~\ref{sec:c1}).
+
+Distribution-free risk control~\cite{angelopoulos2021ltt,bates2021rcps,geifman2017} offers what is missing: a threshold whose error rate among kept shots is at most a target $\alpha$ with probability at least $1-\delta$ over the calibration data. The guarantee needs labelled calibration shots, a score and a set of candidate thresholds fixed before those shots are seen, and calibration shots that are exchangeable with the shots the threshold will be used on. Whether that last condition holds on quantum hardware, within a run and across runs, is an empirical question.
+
+We answer it on Google Quantum AI's public release of \nExpAll{} surface-code memory experiments on the 105-qubit Willow processor~\cite{willowdata,acharya2025willow}, with abort thresholds chosen by Learn-then-Test~\cite{angelopoulos2021ltt} on the logical gap. Our contributions are:
+\begin{enumerate}
+\item \emph{Certified thresholds hold.} Across \nExpMain{} experiments and five targets from $\alpha=10^{-3}$ to $10^{-1}$, no certified threshold's error rate among kept Test shots significantly exceeds $\alpha$ (Sec.~\ref{sec:c2}). The guarantee holds over resampled calibration sets, against three certified baselines, when thresholds calibrated on earlier shots are tested on later ones, and in a preregistered run on \nExpHeld{} experiments that had never been analysed. Uncertified rules do exceed $\alpha$: trusting the decoder's raw probability of error, significantly so in \rawSigA\% to \rawSigE\% of the experiments where it selects a threshold.
+\item \emph{The price is small; labelled shots are the limit.} The certificate costs \plugKeptDiffMin{} to \plugKeptDiffMax{} percentage points of kept shots against an uncertified rule. Wherever the score can reach $\alpha$ at all, the number of labelled shots decides whether $\alpha$ can be certified, and we give the budget a certificate needs (Sec.~\ref{sec:c3}).
+\item \emph{Certificates do not transfer.} A threshold certified on one experiment and used on another patch, the other basis, pooled patches, or certified on simulated shots and used on hardware, fails on the target in a significant share of pairs, and a threshold-free permutation test rejects exchangeability between experiments (Sec.~\ref{sec:c4}).
+\end{enumerate}
+As context, we measure the calibration of the matching gap on these data: its raw probabilities are overconfident, and recalibration on held-out shots of the same run removes most of the error. The certificate does not depend on calibration. As an extension, we certify early-abort policies that decide part-way through a run (Sec.~\ref{sec:discussion}).
+
+The code, the per-experiment results, the split manifest and the preregistration have been public since 24 September 2026~\cite{repo}. Section~\ref{sec:background} sets out the background, Sec.~\ref{sec:related} the related work, Sec.~\ref{sec:method} the data and method, Sec.~\ref{sec:results} the results and Sec.~\ref{sec:discussion} what they imply.

@@ -9,3 +9,4 @@
 *Notes.bib
 *.bbl
 *.blg
+!figs/*.pdf

@@ -163,3 +163,54 @@ ltCertDthreeLong,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and ru
 nDthreeLong,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and distance == 3 and rounds >= 30,,count,,,{},sec5 C3
 shiftPatchKeepC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'keep_fraction' and certified == 1 and axis == 'patch' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
 shiftSimKeepC,p5_shift_stats.csv,method == 'mwpm_gap' and prior == 'rl' and transfer == 'keep_fraction' and certified == 1 and axis == 'sim' and alpha == 0.01,bh_fail,mean,,100,{:.1f},sec5 C4
+resplitInside,p8_resplit_check.csv,,inside,sum,,,{},sec5 validity: committed split inside the resplit 5-95% range
+resplitCells,p8_resplit_check.csv,,cells,sum,,,{},sec5 validity
+plugKeptDiffC,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01,kept_diff,sum,,100,{:.1f},sec5 C3 price: plug-in minus LTT kept (points) on experiments both select
+plugBothC,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01,n_both,sum,,,{},sec5 C3
+plugKeptDiffMin,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin',kept_diff,min,,100,{:.1f},sec5 C3 range over alpha
+plugKeptDiffMax,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin',kept_diff,max,,100,{:.1f},sec5 C3 range over alpha
+bonfKeptLossC,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'bonferroni' and alpha == 0.01,kept_diff,sum,,-100,{:.1f},sec5 A5: points fewer than LTT
+sgrKeptLossC,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'sgr' and alpha == 0.01,kept_diff,sum,,-100,{:.1f},sec5 A5
+hbKeptLossC,p8_paired_kept.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt_hb' and alpha == 0.01,kept_diff,sum,,-100,{:.1f},sec5 A5
+baseKeptLossMax,p8_paired_kept.csv,"method == 'mwpm_gap' and prior == 'rl' and rule in ['bonferroni', 'sgr', 'ltt_hb']",kept_diff,min,,-100,{:.1f},sec5 A5 largest loss over baselines and alpha
+baseKeptLossMin,p8_paired_kept.csv,"method == 'mwpm_gap' and prior == 'rl' and rule in ['bonferroni', 'sgr', 'ltt_hb']",kept_diff,max,,-100,{:.1f},sec5 A5 smallest loss
+shiftPatchLoC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'patch' and alpha == 0.01,lo,sum,,100,{:.1f},sec5 C4 90% interval
+shiftPatchHiC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'patch' and alpha == 0.01,hi,sum,,100,{:.1f},sec5 C4
+shiftBasisLoC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'basis' and alpha == 0.01,lo,sum,,100,{:.1f},sec5 C4
+shiftBasisHiC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'basis' and alpha == 0.01,hi,sum,,100,{:.1f},sec5 C4
+shiftPooledLoC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'pooled' and alpha == 0.01,lo,sum,,100,{:.1f},sec5 C4
+shiftPooledHiC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'pooled' and alpha == 0.01,hi,sum,,100,{:.1f},sec5 C4
+shiftSimLoC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'sim' and alpha == 0.01,lo,sum,,100,{:.1f},sec5 C4
+shiftSimHiC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'sim' and alpha == 0.01,hi,sum,,100,{:.1f},sec5 C4
+shiftPatchLooMinC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'patch' and alpha == 0.01,loo_min,sum,,100,{:.1f},sec5 C4 leave one source patch out
+shiftPatchLooMaxC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'patch' and alpha == 0.01,loo_max,sum,,100,{:.1f},sec5 C4
+confLoDthree,p8_shift_intervals.csv,study == 'p6' and distance == 3 and transfer == 'threshold' and axis == 'patch' and alpha == 0.1,lo,sum,,100,{:.1f},sec5 C4 confirmatory endpoint 3 interval
+confHiDthree,p8_shift_intervals.csv,study == 'p6' and distance == 3 and transfer == 'threshold' and axis == 'patch' and alpha == 0.1,hi,sum,,100,{:.1f},sec5 C4
+eaGainTenMin,p8_early_abort_gain.csv,distance == 3 and rounds == 10 and alpha <= 0.01,es,min,,,{:.2f},sec6 C5 E/S median ratio at d=3 r=10
+eaGainTenMax,p8_early_abort_gain.csv,distance == 3 and rounds == 10 and alpha <= 0.01,es,max,,,{:.2f},sec6 C5
+eaGainLongMin,p8_early_abort_gain.csv,distance == 3 and rounds >= 30,es,min,,,{:.2f},sec6 C5 E/S at d=3 r=30 and 50
+eaGainLongMax,p8_early_abort_gain.csv,distance == 3 and rounds >= 30,es,max,,,{:.2f},sec6 C5
+eaFinalOnlyMax,p8_early_abort_gain.csv,distance >= 5,ef,max,,,{:.2f},sec6 C5 E/F at d=5 and 7
+corrExcessMin,p8_eps.csv,,excess_ours_corr,min,,100,{:.0f},sec4 decoder check: our correlated matching vs Google's (percent)
+corrExcessMax,p8_eps.csv,,excess_ours_corr,max,,100,{:.0f},sec4 decoder check
+uncorrExcessMin,p8_eps.csv,,excess_ours,min,,100,{:.0f},sec4 uncorrelated matching vs Google's correlated (percent)
+uncorrExcessMax,p8_eps.csv,,excess_ours,max,,100,{:.0f},sec4
+orderBetweenRatio,p1b_bitstring_blocks.csv,,between_x1,median,,,{:.1f},appendix A2 between bitstring blocks
+orderWithinRatio,p1b_bitstring_blocks.csv,,within_x1,median,,,{:.1f},appendix A2 within blocks
+orderWithinShortSig,p1b_bitstring_blocks.csv,rounds <= 13 and p_within_x1 < 0.05,,count,,,{},appendix A2
+nOrderShort,p1b_bitstring_blocks.csv,rounds <= 13,,count,,,{},appendix A2
+orderWithinLongSig,p1b_bitstring_blocks.csv,rounds >= 30 and p_within_x1 < 0.05,,count,,,{},appendix A2
+nOrderLong,p1b_bitstring_blocks.csv,rounds >= 30,,count,,,{},appendix A2
+orderErrWithinSig,p1b_bitstring_blocks.csv,p_within_x2 < 0.05,,count,,,{},appendix A2 decoder error within blocks
+orderErrExpected,p1b_bitstring_blocks.csv,,,count,,0.05,{:.0f},appendix A2 expected below 0.05 by chance
+nnExp,m3_learned.csv,,key,nunique,,,{},appendix B learned decoder experiments
+nnTestErr,m3_learned.csv,,nn_test_errors,sum,,,"{:,.0f}",appendix B Test errors of the learned decoder
+mwpmTestErrNn,m3_learned.csv,,mwpm_test_errors,sum,,,"{:,.0f}",appendix B Test errors of MWPM (RL prior) on the same shots
+plugSelDthreeLong,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and distance == 3 and rounds >= 30 and keep == keep,,count,,,{},sec5 C3 plug-in selections at d=3 r>=30
+riskTopDthreeThirty,p7_budget.csv,method == 'mwpm_gap' and prior == 'rl' and distance == 3 and rounds == 30 and keep == 0.05 and alpha == 0.01,risk,sum,,100,{:.1f},sec5 C3 pooled Train error of the 5% most confident shots (percent)
+ltCertDthreeTenA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 3 and rounds == 10 and keep == keep,,count,,,{},sec5 C3
+nDthreeTen,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 3 and rounds == 10,,count,,,{},sec5 C3
+ltCertDfiveTenA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 5 and rounds == 10 and keep == keep,,count,,,{},sec5 C3
+nDfiveTen,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 5 and rounds == 10,,count,,,{},sec5 C3
+ltCertDsevenTenA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 7 and rounds == 10 and keep == keep,,count,,,{},sec5 C3
+nDsevenTen,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 7 and rounds == 10,,count,,,{},sec5 C3

@@ -1,0 +1,156 @@
+"""Derived numbers for the paper that the analysis scripts print only in their Markdown summaries.
+
+Nothing here touches shots or scores: every quantity is recomputed from committed result files, with the same
+definitions and seeds as the script that wrote the summary, and tests/test_paper_extras.py checks each value
+against that summary.
+
+1. Paired kept fraction (results/p4_baselines.csv): for every rule other than Learn-then-Test, the mean of
+   (rule kept - Learn-then-Test kept) over experiments where both select a threshold, as in p4_baselines.md.
+   Kept = kept Test shots / 15,000.
+2. Cluster-bootstrap intervals for the shift shares (results/p5_shift_stats.csv): share of certified pairs failing
+   under Benjamini-Hochberg at 5%, with the 90% two-way cluster-bootstrap interval and the seeds of
+   scripts/p5_shift_stats.py, and the range of the share when one source patch is left out (BH redone).
+3. The same for the confirmatory run (results/p6_confirmatory_r13_pairs.csv), with the seeds of
+   scripts/p6_confirmatory_r13.py. This reads the committed pairs; the preregistered run is not repeated.
+4. Resplit check (results/p3_validity_resplit.csv): in how many (score, prior, alpha, rule, metric) cells the
+   committed split's exceed and significant shares lie inside the 5th-95th percentile range of the 200 resplits.
+5. Early-abort gain (results/m6_early_abort.csv): per (distance, rounds, alpha), the median ratio of kept Test
+   shots per round of hardware time, early abort over the static rule (E/S) and over the final-only ablation (E/F),
+   over experiments where both rules certify, as in m6_summary.md.
+6. Logical error per cycle (results/m1_baselines.csv) of our uncorrelated and correlated PyMatching and of
+   Google's correlated matching, mean over patch-basis fits as in m1_summary.md, with the excess over Google's
+   (ratio minus one).
+
+Writes results/p8_paired_kept.csv, results/p8_shift_intervals.csv, results/p8_resplit_check.csv,
+results/p8_early_abort_gain.csv and results/p8_eps.csv.
+"""
+import collections
+import pathlib
+import sys
+
+import numpy as np
+import pandas as pd
+
+from qeccal.shift import bh, cluster_bootstrap_share
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+RES = REPO / "results"
+sys.path.insert(0, str(REPO / "scripts"))
+from m1_summary import fit_eps  # noqa: E402
+from m1_summary import load as load_m1  # noqa: E402
+from p5_shift_stats import N_BOOT, Q, rng_for  # noqa: E402
+from p6_confirmatory_r13 import M5_ALPHAS  # noqa: E402
+
+GROUP_P5 = ["method", "prior", "transfer", "axis", "alpha"]
+GROUP_P6 = ["distance", "transfer", "axis", "alpha"]
+
+
+def paired_kept(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.assign(sel=df["keep"].notna())
+    rows = []
+    for (m, p, a), g in df.groupby(["method", "prior", "alpha"]):
+        lt = g[(g.rule == "ltt") & g.sel].set_index("key").kept_frac
+        for r, h in g[g.rule != "ltt"].groupby("rule"):
+            k = h[h.sel].set_index("key").kept_frac
+            both = lt.index.intersection(k.index)
+            if len(both):
+                rows.append({"method": m, "prior": p, "alpha": a, "rule": r, "n_both": len(both),
+                             "kept_diff": float((k[both] - lt[both]).mean())})
+    return pd.DataFrame(rows)
+
+
+def shift_intervals(pairs: pd.DataFrame) -> pd.DataFrame:
+    d = pairs.assign(fail=pairs.bh_fail.astype(bool), source_cluster=pairs.source_cluster.fillna("").astype(str))
+    rows = []
+    for (m, p, tr, ax, a), g in d.groupby(GROUP_P5):
+        share, lo, hi = cluster_bootstrap_share(g.fail.values, g.source_cluster.values, g.target_patch.values, N_BOOT,
+                                                rng_for("share", m, p, tr, ax, a))
+        loo = [bh(h.p.values, Q).mean() for c in np.unique(g.source_cluster) if len(h := g[g.source_cluster != c])]
+        rows.append({"method": m, "prior": p, "transfer": tr, "axis": ax, "alpha": a, "pairs": len(g),
+                     "failing": int(g.fail.sum()), "share": share, "lo": lo, "hi": hi,
+                     "loo_min": min(loo) if loo else np.nan, "loo_max": max(loo) if loo else np.nan})
+    return pd.DataFrame(rows)
+
+
+def confirmatory_intervals(pairs: pd.DataFrame) -> pd.DataFrame:
+    d = pairs.assign(fail=pairs.fail.astype(bool))
+    rows = []
+    for (dist, tr, ax, a), g in d.groupby(GROUP_P6):
+        rng = np.random.default_rng([20261117, 6, int(dist), ("threshold", "keep_fraction").index(tr),
+                                     ("same", "patch").index(ax), M5_ALPHAS.index(a)])
+        src = g.source_patch.values if ax == "patch" else g.target_patch.values
+        share, lo, hi = cluster_bootstrap_share(g.fail.values, src, g.target_patch.values, 2000, rng)
+        rows.append({"distance": int(dist), "transfer": tr, "axis": ax, "alpha": a, "pairs": len(g),
+                     "failing": int(g.fail.sum()), "share": share, "lo": lo, "hi": hi})
+    return pd.DataFrame(rows)
+
+
+def resplit_check(agg: pd.DataFrame) -> tuple[int, int]:
+    rs = agg[agg.split != "committed"]
+    cm = agg[agg.split == "committed"].set_index(["method", "prior", "alpha", "rule"])
+    q = rs.groupby(["method", "prior", "alpha", "rule"])[["exceed_share", "sig_share"]].quantile([0.05, 0.95]).unstack()
+    cells = inside = 0
+    for ix in q.index:
+        for met in ("exceed_share", "sig_share"):
+            lo, hi, v = q.loc[ix, (met, 0.05)], q.loc[ix, (met, 0.95)], cm.loc[ix, met]
+            if pd.isna(v) or pd.isna(lo):
+                continue
+            cells += 1
+            inside += int(lo - 1e-12 <= v <= hi + 1e-12)
+    return inside, cells
+
+
+def early_abort_gain(df: pd.DataFrame) -> pd.DataFrame:
+    piv = df.pivot_table(index=["key", "distance", "rounds", "alpha"], columns="rule",
+                         values=["throughput", "certified", "aborted"]).reset_index()
+    rows = []
+    for (d, r, a), g in piv.groupby([("distance", ""), ("rounds", ""), ("alpha", "")]):
+        cert = {k: g[("certified", k)] == 1 for k in ("static", "final_only", "early_abort")}
+        if not any(c.any() for c in cert.values()):
+            continue
+        bs, bf = g[cert["static"] & cert["early_abort"]], g[cert["final_only"] & cert["early_abort"]]
+        ratio = lambda b, k: (b[("throughput", "early_abort")] / b[("throughput", k)]).median() if len(b) else np.nan  # noqa: E731
+        e_c = g[cert["early_abort"]]
+        rows.append({"distance": int(d), "rounds": int(r), "alpha": a, "experiments": len(g),
+                     "n_both_static": len(bs), "es": ratio(bs, "static"), "n_both_final": len(bf), "ef": ratio(bf, "final_only"),
+                     "aborted": e_c[("aborted", "early_abort")].mean() if len(e_c) else np.nan})
+    return pd.DataFrame(rows)
+
+
+def eps_table() -> pd.DataFrame:
+    groups = collections.defaultdict(list)
+    for r in load_m1():
+        groups[(r["source"], r["decoder"], r["prior"], r["distance"], r["patch"], r["basis"])].append(
+            (r["rounds"], r["errors"], r["shots"]))
+    eps = collections.defaultdict(list)
+    for (src, dec, prior, d, _, _), pts in groups.items():
+        e = fit_eps(pts)
+        if np.isfinite(e):
+            eps[(src, dec, prior, d)].append(e)
+    rows = []
+    for prior in ("si1000", "rl"):
+        for d in (3, 5, 7):
+            m = {name: float(np.mean(eps[(src, dec, prior, d)])) for name, (src, dec) in
+                 {"eps_ours": ("ours", "pymatching"), "eps_ours_corr": ("ours", "pymatching_correlated"),
+                  "eps_google_cm": ("google", "correlated_matching")}.items()}
+            rows.append({"prior": prior, "distance": d, **m,
+                         "excess_ours": m["eps_ours"] / m["eps_google_cm"] - 1,
+                         "excess_ours_corr": m["eps_ours_corr"] / m["eps_google_cm"] - 1})
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    paired_kept(pd.read_csv(RES / "p4_baselines.csv")).to_csv(RES / "p8_paired_kept.csv", index=False)
+    s5 = shift_intervals(pd.read_csv(RES / "p5_shift_stats.csv")).assign(study="p5")
+    s6 = confirmatory_intervals(pd.read_csv(RES / "p6_confirmatory_r13_pairs.csv")).assign(study="p6", method="mwpm_gap",
+                                                                                          prior="si1000")
+    pd.concat([s5, s6], ignore_index=True)[["study", "method", "prior", "distance", "transfer", "axis", "alpha", "pairs",
+                                            "failing", "share", "lo", "hi", "loo_min", "loo_max"]].to_csv(RES / "p8_shift_intervals.csv", index=False)
+    inside, cells = resplit_check(pd.read_csv(RES / "p3_validity_resplit.csv"))
+    pd.DataFrame([{"inside": inside, "cells": cells}]).to_csv(RES / "p8_resplit_check.csv", index=False)
+    early_abort_gain(pd.read_csv(RES / "m6_early_abort.csv")).to_csv(RES / "p8_early_abort_gain.csv", index=False)
+    eps_table().to_csv(RES / "p8_eps.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()
