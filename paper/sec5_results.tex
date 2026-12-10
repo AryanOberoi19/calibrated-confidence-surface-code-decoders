@@ -51,8 +51,6 @@ $10^{-1}$ & \ltSelE & \ltKeptE & \ltExcE & \ltSigE & \plugSelE & \plugSigE & \ra
 
 \emph{Later shots.} With the blocked split, where the threshold is calibrated on earlier shots of a file and tested on later ones, the share of certified experiments with significant exceedance is at most \blockedLtMaxSig\% in every (score, prior, $\alpha$) cell, against at most \randomLtMaxSig\% with the random split. File order carries structure in the detection counts, mostly as steps between initialization-bitstring blocks (Appendix~\ref{app:order}), so this split changes both the acquisition time and the initialization bitstring; it is not a pure test over time.
 
-\emph{Confirmatory run on untouched data.}\label{sec:confirmres} On the \nExpHeld{} experiments at $r=13$, analysed once after the preregistration was public, Learn-then-Test certified \confLtCertA, \confLtCertB, \confLtCertC, \confLtCertD{} and \confLtCertE{} experiments at the five $\alpha$ values, with \confLtSigAll{} significant exceedances in total (prediction: at most two per $\alpha$; confirmed). Trusting the raw probabilities exceeded $\alpha$ significantly in \confRawSigA, \confRawSigB, \confRawSigC{} and \confRawSigD{} of the \nExpHeld{} experiments for $\alpha\le3\times10^{-2}$, but in \confRawSigE{} at $\alpha=10^{-1}$; the prediction ``more than half'' therefore failed at the largest $\alpha$, and the failure of uncertified trust is stated per $\alpha$ throughout.
-
 \subsection{The price of the certificate and the calibration budget}\label{sec:c3}
 
 The certificate costs kept shots. On the \plugBothC{} experiments where both Learn-then-Test and the plug-in rule select a threshold at $\alpha=10^{-2}$, the plug-in rule keeps \plugKeptDiffC{} percentage points more of the Test shots; over the five $\alpha$ values the difference is \plugKeptDiffMin{} to \plugKeptDiffMax{} points. That is the price of the statistical margin that keeps the certified rule below $\alpha$ (Sec.~\ref{sec:c2}).
@@ -72,9 +70,12 @@ A threshold certified on one experiment and used on another loses its guarantee 
 
 The cause is visible without any threshold. The permutation test rejects equal error-versus-keep curves for \exchPatch\% of patch pairs, \exchBasis\% of basis pairs and \exchSim\% of simulation pairs, and for \exchSame\% of Calibrate--Test pairs within one experiment.
 
-The preregistered run confirms the patch result on untouched data at $d=3$: patch transfer fails in \confFailDthree\% of \confPairsDthree{} ordered pairs at $\alpha=10^{-1}$ (90\% interval \confLoDthree--\confHiDthree\%), against none in distribution. At $d=5$ it fails in \confFailDfive\% of \confPairsDfive{} pairs, which we stated in advance was likely underpowered.
 
 \begin{figure}[tb]
 \includegraphics[width=\columnwidth]{fig_shift.pdf}
 \caption{\label{fig:shift}Share of certified source--target pairs whose target Test error is significantly above $\alpha$ (Benjamini--Hochberg at 5\%), by shift axis, with 90\% two-way cluster-bootstrap intervals. MWPM gap, RL-optimized prior, threshold moved as is.}
 \end{figure}
+
+\subsection{Preregistered confirmatory analysis}\label{sec:confirmres}
+
+Predictions (i) and (iii) held; prediction (ii) failed at one of the five $\alpha$ values (Sec.~\ref{sec:confirm}). On the \nExpHeld{} held-out experiments, Learn-then-Test certified \confLtCertA, \confLtCertB, \confLtCertC, \confLtCertD{} and \confLtCertE{} experiments at the five $\alpha$ values, with \confLtSigAll{} significant exceedances in total. Trusting the raw probabilities exceeded $\alpha$ significantly in \confRawSigA, \confRawSigB, \confRawSigC{} and \confRawSigD{} of the \nExpHeld{} experiments for $\alpha\le3\times10^{-2}$, but in only \confRawSigE{} at $\alpha=10^{-1}$, so prediction (ii) failed as stated and we give the failure of uncertified trust per $\alpha$ throughout. Moved between patches, the threshold failed in \confFailDthree\% of \confPairsDthree{} ordered pairs at $d=3$ and $\alpha=10^{-1}$ (90\% interval \confLoDthree--\confHiDthree\%), against none in distribution; at $d=5$ it failed in \confFailDfive\% of \confPairsDfive{} pairs, a test we had stated in advance to be uninformative with so few pairs. These results use the SI1000 prior, while Table~\ref{tab:rules} uses the RL-optimized prior, so they confirm the claims of Secs.~\ref{sec:c2} and \ref{sec:c4} on untouched data rather than reproduce that table.
