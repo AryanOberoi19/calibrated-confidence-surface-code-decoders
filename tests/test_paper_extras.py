@@ -145,3 +145,32 @@ def test_eps_table_matches_m1_summary():
             assert f"{100 * v:.3f}" == cell.split(" ")[0]
             n += 1
     assert n == 18
+
+
+# --- scores compared -----------------------------------------------------------------------------------------------
+
+def test_score_comparison_matches_m4_summary():
+    out = px.score_comparison(pd.read_csv(RES / "m4_guarantees.csv"))
+    got = {(r.other, f"{r.alpha:g}", r.method): (f"{r.certified}/{r.n}", f"{r.kept_all:.2f}",
+                                                 f"{100 * r.sig / r.certified if r.certified else 0:.1f}%")
+           for r in out.itertuples()}
+    sections = {"Belief-matching gap against the MWPM gap": "bm_gap", "Learned decoder against the MWPM gap": "nn"}
+    n = 0
+    for prefix, other in sections.items():
+        for _, cells in md_rows(RES / "m4_summary.md", prefix):
+            if len(cells) != 7 or "/" not in cells[1]:
+                continue
+            a = cells[0]
+            assert got[(other, a, "mwpm_gap")] == (cells[1], cells[3], cells[5])
+            assert got[(other, a, other)] == (cells[2], cells[4], cells[6])
+            n += 1
+    assert n == 10
+
+
+# --- exact posterior at r = 1 --------------------------------------------------------------------------------------
+
+def test_exact_r1_compares_the_same_experiments():
+    out = px.exact_r1(pd.read_csv(RES / "m4_calibration.csv"))
+    n = out.pivot_table(index=["prior", "distance"], columns="method", values="n_exp")
+    assert (n["exact"] == n["mwpm_gap"]).all() and set(out.distance) == {3, 5}
+    assert np.allclose(out.ratio, out.test_err / out.mean_q) and (out.ratio > 1).all()

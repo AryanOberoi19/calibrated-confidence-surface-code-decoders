@@ -20,9 +20,14 @@ against that summary.
 6. Logical error per cycle (results/m1_baselines.csv) of our uncorrelated and correlated PyMatching and of
    Google's correlated matching, mean over patch-basis fits as in m1_summary.md, with the excess over Google's
    (ratio minus one).
+7. Scores compared (results/m4_guarantees.csv): Learn-then-Test with the belief-matching gap and with the learned
+   decoder against the MWPM gap on the same experiments (RL prior), per alpha: certified experiments, mean fraction
+   of Test shots kept with uncertified experiments counted as 0, and significant exceedances, as in m4_summary.md.
+8. Exact posterior at r = 1 (results/m4_calibration.csv): pooled Test error, mean predicted error (raw q, weighted
+   by Test shots) and their ratio, for the exact posterior and the MWPM gap on the same experiments.
 
 Writes results/p8_paired_kept.csv, results/p8_shift_intervals.csv, results/p8_resplit_check.csv,
-results/p8_early_abort_gain.csv and results/p8_eps.csv.
+results/p8_early_abort_gain.csv, results/p8_eps.csv, results/p8_scores.csv and results/p8_exact_r1.csv.
 """
 import collections
 import pathlib
@@ -42,6 +47,8 @@ from p5_shift_stats import N_BOOT, Q, rng_for  # noqa: E402
 from p6_confirmatory_r13 import M5_ALPHAS  # noqa: E402
 
 GROUP_P5 = ["method", "prior", "transfer", "axis", "alpha"]
+M4_ALPHAS = (1e-3, 3e-3, 1e-2, 3e-2, 1e-1)
+TEST_SHOTS = 15_000
 GROUP_P6 = ["distance", "transfer", "axis", "alpha"]
 
 
@@ -139,6 +146,36 @@ def eps_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def score_comparison(df: pd.DataFrame) -> pd.DataFrame:
+    """Learn-then-Test with each other score against the MWPM gap on the experiments where that score exists."""
+    rows = []
+    for other in ("bm_gap", "nn"):
+        keys = df[(df.method == other) & (df.prior == "rl")].key.unique()
+        for alpha in M4_ALPHAS:
+            for method in ("mwpm_gap", other):
+                s = df[(df.method == method) & (df.prior == "rl") & (df.rule == "ltt") & np.isclose(df.alpha, alpha)
+                       & df.key.isin(keys)]
+                cert = s[s.keep.notna()]
+                assert cert.key.is_unique
+                rows.append({"other": other, "alpha": alpha, "method": method, "n": len(keys), "certified": len(cert),
+                             "kept_all": cert.test_n.sum() / (TEST_SHOTS * len(keys)),
+                             "sig": int(cert.sig_exceed.sum())})
+    return pd.DataFrame(rows)
+
+
+def exact_r1(df: pd.DataFrame) -> pd.DataFrame:
+    """Pooled Test error against mean raw predicted error at r = 1, exact posterior and MWPM gap, same experiments."""
+    s = df[(df.rounds == 1) & df.method.isin(["exact", "mwpm_gap"]) & (df.calibrator == "raw")]
+    s = s[s.key.isin(s[s.method == "exact"].key.unique())].assign(q_shots=lambda x: x.mean_q * x.test_n)
+    out = (s.groupby(["prior", "distance", "method"])
+             .agg(n_exp=("key", "size"), errors=("test_errors", "sum"), shots=("test_n", "sum"), q_shots=("q_shots", "sum"))
+             .reset_index())
+    out["test_err"] = out.errors / out.shots
+    out["mean_q"] = out.q_shots / out.shots
+    out["ratio"] = out.test_err / out.mean_q
+    return out.drop(columns="q_shots")
+
+
 def main() -> None:
     paired_kept(pd.read_csv(RES / "p4_baselines.csv")).to_csv(RES / "p8_paired_kept.csv", index=False)
     s5 = shift_intervals(pd.read_csv(RES / "p5_shift_stats.csv")).assign(study="p5")
@@ -150,6 +187,8 @@ def main() -> None:
     pd.DataFrame([{"inside": inside, "cells": cells}]).to_csv(RES / "p8_resplit_check.csv", index=False)
     early_abort_gain(pd.read_csv(RES / "m6_early_abort.csv")).to_csv(RES / "p8_early_abort_gain.csv", index=False)
     eps_table().to_csv(RES / "p8_eps.csv", index=False)
+    score_comparison(pd.read_csv(RES / "m4_guarantees.csv")).to_csv(RES / "p8_scores.csv", index=False)
+    exact_r1(pd.read_csv(RES / "m4_calibration.csv")).to_csv(RES / "p8_exact_r1.csv", index=False)
 
 
 if __name__ == "__main__":

@@ -214,3 +214,38 @@ ltCertDfiveTenA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rul
 nDfiveTen,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 5 and rounds == 10,,count,,,{},sec5 C3
 ltCertDsevenTenA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 7 and rounds == 10 and keep == keep,,count,,,{},sec5 C3
 nDsevenTen,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and distance == 7 and rounds == 10,,count,,,{},sec5 C3
+nBm,p8_scores.csv,other == 'bm_gap' and method == 'bm_gap' and alpha == 0.01,n,sum,,,{},sec5 scores: experiments with the belief-matching gap
+nNn,p8_scores.csv,other == 'nn' and method == 'nn' and alpha == 0.01,n,sum,,,{},sec5 scores: experiments with the learned decoder
+bmCertC,p8_scores.csv,other == 'bm_gap' and method == 'bm_gap' and alpha == 0.01,certified,sum,,,{},sec5 scores
+mwpmBmCertC,p8_scores.csv,other == 'bm_gap' and method == 'mwpm_gap' and alpha == 0.01,certified,sum,,,{},sec5 scores (same experiments)
+bmKeptC,p8_scores.csv,other == 'bm_gap' and method == 'bm_gap' and alpha == 0.01,kept_all,sum,,100,{:.1f},"sec5 scores: % Test shots kept, uncertified = 0"
+mwpmBmKeptC,p8_scores.csv,other == 'bm_gap' and method == 'mwpm_gap' and alpha == 0.01,kept_all,sum,,100,{:.1f},sec5 scores
+bmCertE,p8_scores.csv,other == 'bm_gap' and method == 'bm_gap' and alpha == 0.1,certified,sum,,,{},sec5 scores
+mwpmBmCertE,p8_scores.csv,other == 'bm_gap' and method == 'mwpm_gap' and alpha == 0.1,certified,sum,,,{},sec5 scores
+bmKeptE,p8_scores.csv,other == 'bm_gap' and method == 'bm_gap' and alpha == 0.1,kept_all,sum,,100,{:.1f},sec5 scores
+mwpmBmKeptE,p8_scores.csv,other == 'bm_gap' and method == 'mwpm_gap' and alpha == 0.1,kept_all,sum,,100,{:.1f},sec5 scores
+nnCertC,p8_scores.csv,other == 'nn' and method == 'nn' and alpha == 0.01,certified,sum,,,{},sec5 scores
+mwpmNnCertC,p8_scores.csv,other == 'nn' and method == 'mwpm_gap' and alpha == 0.01,certified,sum,,,{},sec5 scores (same experiments)
+nnKeptC,p8_scores.csv,other == 'nn' and method == 'nn' and alpha == 0.01,kept_all,sum,,100,{:.1f},sec5 scores
+mwpmNnKeptC,p8_scores.csv,other == 'nn' and method == 'mwpm_gap' and alpha == 0.01,kept_all,sum,,100,{:.1f},sec5 scores
+nnCertE,p8_scores.csv,other == 'nn' and method == 'nn' and alpha == 0.1,certified,sum,,,{},sec5 scores
+mwpmNnCertE,p8_scores.csv,other == 'nn' and method == 'mwpm_gap' and alpha == 0.1,certified,sum,,,{},sec5 scores
+nnKeptE,p8_scores.csv,other == 'nn' and method == 'nn' and alpha == 0.1,kept_all,sum,,100,{:.1f},sec5 scores
+mwpmNnKeptE,p8_scores.csv,other == 'nn' and method == 'mwpm_gap' and alpha == 0.1,kept_all,sum,,100,{:.1f},sec5 scores
+bmSigAll,p8_scores.csv,other == 'bm_gap' and method == 'bm_gap',sig,sum,,,{},"sec5 scores: significant exceedances, all alpha"
+nnSigAll,p8_scores.csv,other == 'nn' and method == 'nn',sig,sum,,,{},"sec5 scores: significant exceedances, all alpha"
+bmErrDfiveTen,m4_calibration.csv,method == 'bm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 5 and rounds == 10,test_errors,mean,,100/15000,{:.2f},sec5 scores: pooled Test logical error (%)
+mwpmErrDfiveTen,m4_calibration.csv,method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 5 and rounds == 10,test_errors,mean,,100/15000,{:.2f},sec5 scores
+bmEceRawDfiveTen,m4_calibration.csv,method == 'bm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 5 and rounds == 10,ece,mean,,1000,{:.1f},sec5 scores: ECE x1e-3
+mwpmEceRawDfiveTen,m4_calibration.csv,method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 5 and rounds == 10,ece,mean,,1000,{:.1f},sec5 scores
+bmEceIsoDfiveTen,m4_calibration.csv,method == 'bm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 5 and rounds == 10,ece,mean,,1000,{:.1f},sec5 scores
+mwpmEceIsoDfiveTen,m4_calibration.csv,method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 5 and rounds == 10,ece,mean,,1000,{:.1f},sec5 scores
+nnEceRawDthreeTen,m4_calibration.csv,method == 'nn' and prior == 'rl' and calibrator == 'raw' and distance == 3 and rounds == 10,ece,mean,,1000,{:.1f},sec5 scores
+mwpmEceRawDthreeTen,m4_calibration.csv,method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 3 and rounds == 10,ece,mean,,1000,{:.1f},sec5 scores
+exactErrDthree,p8_exact_r1.csv,prior == 'rl' and distance == 3 and method == 'exact',test_err,sum,,100,{:.2f},sec5 C1: r = 1 pooled Test error (%)
+exactQDthree,p8_exact_r1.csv,prior == 'rl' and distance == 3 and method == 'exact',mean_q,sum,,100,{:.2f},sec5 C1: exact posterior mean predicted error (%)
+mwpmQRoneDthree,p8_exact_r1.csv,prior == 'rl' and distance == 3 and method == 'mwpm_gap',mean_q,sum,,100,{:.2f},sec5 C1: MWPM gap mean predicted error (%)
+exactRatioMin,p8_exact_r1.csv,method == 'exact',ratio,min,,,{:.1f},"sec5 C1: observed / predicted error, both priors, d = 3, 5"
+exactRatioMax,p8_exact_r1.csv,method == 'exact',ratio,max,,,{:.1f},sec5 C1
+mwpmRoneRatioMin,p8_exact_r1.csv,method == 'mwpm_gap',ratio,min,,,{:.1f},sec5 C1
+mwpmRoneRatioMax,p8_exact_r1.csv,method == 'mwpm_gap',ratio,max,,,{:.1f},sec5 C1
