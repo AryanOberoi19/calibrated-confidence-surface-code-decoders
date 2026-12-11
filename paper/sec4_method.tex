@@ -10,7 +10,7 @@ The archive also ships two detector error models (DEMs) per experiment, which we
 
 A confidence score $s$ ranks the shots of an experiment by how likely the decoder's prediction is to be right; postselection keeps the shots with $s\ge\lambda$. We compare three scores.
 
-\emph{MWPM gap.} We add the logical observable to the DEM as one extra detector and decode each shot twice with minimum-weight perfect matching~\cite{higgott2021pymatching,higgott2023sparse}, with that detector's value set to 0 and to 1. The prediction is the lighter of the two matchings and the score is the difference of their weights, the logical gap~\cite{bombin2024,meister2024}. Matching weights are log-likelihood ratios, so the gap also gives a raw probability of error, $q=1/(1+e^{s})$. We use uncorrelated matching on the shipped DEMs. The construction requires every error mechanism that flips the observable to touch at most one detector; this holds for all \nExpAll{} circuits and every shipped DEM. The MWPM gap is computed for every experiment under both priors. As a check of the decoding pipeline, PyMatching's correlated matching with the same DEMs comes within \corrExcessMin--\corrExcessMax\% of the logical error per cycle of Google's correlated matching~\cite{acharya2025willow}; the uncorrelated matching used for the gap is \uncorrExcessMin--\uncorrExcessMax\% above it, the difference growing with distance.
+\emph{MWPM gap.} We add the logical observable to the DEM as one extra detector and decode each shot twice with minimum-weight perfect matching~\cite{higgott2021pymatching,higgott2023sparse}, with that detector's value set to 0 and to 1. The prediction is the lighter of the two matchings and the score is the difference of their weights, the logical gap~\cite{bombin2024,meister2024}. Matching weights are log-likelihood ratios, so the gap also gives a raw probability of error, Eq.~(\ref{eq:q}). We use uncorrelated matching on the shipped DEMs. The construction requires every error mechanism that flips the observable to touch at most one detector; this holds for all \nExpAll{} circuits and every shipped DEM. The MWPM gap is computed for every experiment under both priors. As a check of the decoding pipeline, PyMatching's correlated matching with the same DEMs comes within \corrExcessMin--\corrExcessMax\% of the logical error per cycle of Google's correlated matching~\cite{acharya2025willow}; the uncorrelated matching used for the gap is \uncorrExcessMin--\uncorrExcessMax\% above it, the difference growing with distance.
 
 \emph{Belief-matching gap.} The same two-class construction with matching weights reweighted by belief propagation on the full DEM~\cite{higgott2022bm}, which accounts for correlated (hyperedge) error mechanisms. It is computed under the RL-optimized prior for the 112 experiments with $r\in\{1,10,30,50\}$.
 
@@ -22,15 +22,34 @@ At $r=1$ we also compute the exact posterior probability of a logical error for 
 
 Each experiment's shots are split once, at random with a fixed seed, into Train (40\%, 20{,}000 shots), Calibrate (30\%, 15{,}000) and Test (30\%, 15{,}000). Calibrators and the grid of candidate thresholds are fitted on Train; Calibrate is used only to select a threshold; every reported rate is measured on Test. The split manifest, with checksums, is part of the released code.
 
-We recalibrate the raw probability $q$ with temperature scaling, Platt scaling and isotonic regression~\cite{guo2017}, fitted on Train, and measure calibration on Test with the expected calibration error (ECE, ten equal-mass bins) and the negative log-likelihood.
+We recalibrate the raw probability $q$ with temperature scaling, Platt scaling and isotonic regression~\cite{guo2017}, fitted on Train, and measure calibration on Test with the negative log-likelihood and the expected calibration error over ten equal-mass bins of $q$,
+\begin{equation}
+\mathrm{ECE}=\sum_{b=1}^{10}\frac{n_b}{n}\,\bigl|\bar e_b-\bar q_b\bigr|,
+\label{eq:ece}
+\end{equation}
+where bin $b$ holds $n_b$ of the $n$ Test shots, $\bar e_b$ is their error rate and $\bar q_b$ their mean $q$.
 
 \subsection{Certified abort thresholds}\label{sec:ltt}
 
-\emph{Candidate thresholds.} For keep fractions $k\in\{0.05,0.10,\dots,1\}$ let $\lambda_k$ be the $(1-k)$ quantile of the Train scores, so that $s\ge\lambda_k$ keeps about a fraction $k$ of the shots. The risk of a threshold is the error rate among kept shots, $R(\lambda)=\Pr(\text{wrong}\mid s\ge\lambda)$.
+\emph{Candidate thresholds.} For keep fractions $k\in\{0.05,0.10,\dots,1\}$ let $\lambda_k$ be the $(1-k)$ quantile of the Train scores, so that $s\ge\lambda_k$ keeps about a fraction $k$ of the shots. The risk of a threshold is the error rate among kept shots, Eq.~(\ref{eq:risk}).
 
-\emph{Tests.} For each candidate we test $H_k\colon R(\lambda_k)>\alpha$. With $n_k$ Calibrate shots kept and $e_k$ of them wrong, the exact binomial p-value is $p_k=\Pr[\mathrm{Bin}(n_k,\alpha)\le e_k]$. The candidates are tested in a fixed order, from strict to loose, starting at the strictest $k$ with enough Calibrate shots to certify $\alpha$ with a margin, $k\,n_{\mathrm{cal}}\ge \ln(1/\delta)/[-\ln(1-\alpha/2)]$. Testing stops at the first $p_k>\delta$, and the loosest threshold rejected before that is selected; if the first test fails, no threshold is certified. This is Learn-then-Test with fixed-sequence testing~\cite{angelopoulos2021ltt}; because the order is fixed by Train alone, the family-wise error over the sequence is at most $\delta$.
+\emph{Tests.} For each candidate we test $H_k\colon R(\lambda_k)>\alpha$. With $n_k$ Calibrate shots kept and $e_k$ of them wrong, the exact binomial p-value is
+\begin{equation}
+p_k=\Pr\bigl[\mathrm{Bin}(n_k,\alpha)\le e_k\bigr]=\sum_{j=0}^{e_k}\binom{n_k}{j}\alpha^{j}(1-\alpha)^{n_k-j}.
+\label{eq:pval}
+\end{equation}
+The candidates are tested in a fixed order, from strict to loose, starting at the strictest $k$ with enough Calibrate shots to certify $\alpha$ with a margin,
+\begin{equation}
+k\,n_{\mathrm{cal}}\ge\frac{\ln(1/\delta)}{-\ln(1-\alpha/2)}.
+\label{eq:start}
+\end{equation} Testing stops at the first $p_k>\delta$, and the loosest threshold rejected before that is selected; if the first test fails, no threshold is certified. This is Learn-then-Test with fixed-sequence testing~\cite{angelopoulos2021ltt}; because the order is fixed by Train alone, the family-wise error over the sequence is at most $\delta$.
 
-\emph{Guarantee.} If the Calibrate and Test shots of an experiment are exchangeable, and the score function and the grid are fixed before the Calibrate shots are seen, then with probability at least $1-\delta$ over the Calibrate draw the selected threshold has $R(\hat\lambda)\le\alpha$. The statement is per experiment. We use $\delta=0.05$ and $\alpha\in\{10^{-3},\,3\times10^{-3},\,10^{-2},\,3\times10^{-2},\,10^{-1}\}$. The certificate is computed on the raw score; recalibration is monotone and does not change which shots a threshold keeps, so calibration matters for reading the probabilities, not for the guarantee.
+\emph{Guarantee.} If the Calibrate and Test shots of an experiment are exchangeable, and the score function and the grid are fixed before the Calibrate shots are seen, then the selected threshold $\hat\lambda$ satisfies
+\begin{equation}
+\Pr\bigl[R(\hat\lambda)\le\alpha\bigr]\ge 1-\delta,
+\label{eq:guarantee}
+\end{equation}
+where the probability is over the Calibrate draw. The statement is per experiment. We use $\delta=0.05$ and $\alpha\in\{10^{-3},\,3\times10^{-3},\,10^{-2},\,3\times10^{-2},\,10^{-1}\}$. The certificate is computed on the raw score; recalibration is monotone and does not change which shots a threshold keeps, so calibration matters for reading the probabilities, not for the guarantee.
 
 \emph{Uncertified rules.} For comparison, the \emph{plug-in} rule selects the loosest threshold whose Calibrate error rate among kept shots is at most $\alpha$; the \emph{raw-$q$} and \emph{Platt-$q$} rules select the loosest threshold whose mean predicted error among kept Calibrate shots is at most $\alpha$, trusting the raw or the Platt-calibrated probabilities.
 
@@ -48,7 +67,12 @@ We recalibrate the raw probability $q$ with temperature scaling, Platt scaling a
 
 To test whether a certificate transfers, we certify a threshold on a source experiment's Calibrate split and measure it on a target experiment's Test split. The axes are: \emph{patch} (another patch at the same distance, basis and round count; all ordered pairs), \emph{basis} (same patch and round count, other basis), \emph{pooled} (all other patches of the same distance, basis and round count pooled as the source), and \emph{simulation} (shots simulated from the experiment's own DEM and decoded with it as the source). Source equal to target is the in-distribution reference. We use $r\in\{1,10,30,50\}$ and two ways of moving a threshold: the source's threshold $\lambda$ itself, or the source's certified keep fraction applied to the target's own unlabelled scores.
 
-Pairs that share a source or a target are not independent, so we do not report raw failure counts. For each certified pair we compute the p-value $\Pr[\mathrm{Bin}(n,\alpha)\ge e]$ of the target's Test counts, reject at 5\% false-discovery rate with Benjamini--Hochberg~\cite{benjamini1995}, and give the share of rejected pairs with a 90\% interval from a two-way cluster bootstrap that resamples source and target patches. Independently of any threshold, a permutation test asks whether the error-versus-keep-fraction curves of two experiments are the same, with thresholds set on the pooled scores.
+Pairs that share a source or a target are not independent, so we do not report raw failure counts. For each certified pair, with $n$ kept target Test shots of which $e$ are wrong, we test whether the target's error rate among kept shots exceeds $\alpha$ with the p-value
+\begin{equation}
+p=\Pr\bigl[\mathrm{Bin}(n,\alpha)\ge e\bigr]
+\label{eq:pshift}
+\end{equation}
+reject at 5\% false-discovery rate with Benjamini--Hochberg~\cite{benjamini1995}, and give the share of rejected pairs with a 90\% interval from a two-way cluster bootstrap that resamples source and target patches. Independently of any threshold, a permutation test asks whether the error-versus-keep-fraction curves of two experiments are the same, with thresholds set on the pooled scores.
 
 \subsection{Calibration budget}\label{sec:budgetmethod}
 

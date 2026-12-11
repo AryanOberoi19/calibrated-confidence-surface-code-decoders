@@ -2,10 +2,24 @@
 
 \emph{Memory experiments.} In a surface-code memory experiment the data qubits of a distance-$d$ patch are prepared in a product state that is an eigenstate of the logical $X$ or $Z$ operator, $r$ rounds of stabilizer measurement follow, and the data qubits are measured in the same basis. A detector is a parity of measurement outcomes that is deterministic in the absence of errors: the change of a stabilizer outcome between consecutive rounds, and in the first and last rounds its comparison with the preparation and with the final data measurements. A detection event is a detector whose parity is flipped. The logical observable is the parity of the final data measurements along a logical operator. A decoder predicts from the detection events whether the observable was flipped, and the shot is a logical error when the prediction is wrong.
 
-\emph{Decoding as inference.} A detector error model (DEM) lists independent error mechanisms, each with a probability $p_j$, the detectors it flips and whether it flips the observable~\cite{gidney2021stim}. Decoding is then inference: given the detection events, decide which value of the observable is more likely. Minimum-weight perfect matching (MWPM) approximates this by the single most likely set of mechanisms that explains the events, with weights $w_j=\ln[(1-p_j)/p_j]$, when every mechanism flips at most two detectors~\cite{higgott2023sparse}.
+\emph{Decoding as inference.} A detector error model (DEM) lists independent error mechanisms, each with a probability $p_j$, the detectors it flips and whether it flips the observable~\cite{gidney2021stim}. Decoding is then inference: given the detection events, decide which value of the observable is more likely. Minimum-weight perfect matching (MWPM) approximates this by the single most likely set of mechanisms that explains the events, the set of least total weight, with mechanism weights
+\begin{equation}
+w_j=\ln\frac{1-p_j}{p_j},
+\label{eq:weights}
+\end{equation}
+when every mechanism flips at most two detectors~\cite{higgott2023sparse}.
 
-\emph{Soft outputs.} A decoder that returns a confidence as well as a prediction has a soft output. For matching, the logical gap is the difference between the weights of the best explanations in the two logical classes~\cite{bombin2024,gidney2023yoked,meister2024}. Under the minimum-weight approximation it estimates the log-likelihood ratio of the two classes, so the gap $s$ gives a raw probability of error $q=1/(1+e^{s})$. The probability is calibrated if, among shots with $q\approx x$, a fraction $x$ is wrong. A score can rank shots well and still be miscalibrated.
+\emph{Soft outputs.} A decoder that returns a confidence as well as a prediction has a soft output. For matching, the logical gap is the difference between the weights of the best explanations in the two logical classes~\cite{bombin2024,gidney2023yoked,meister2024}. Under the minimum-weight approximation it estimates the log-likelihood ratio of the two classes, so the gap $s$ gives a raw probability of error
+\begin{equation}
+q=\frac{1}{1+e^{s}}.
+\label{eq:q}
+\end{equation} The probability is calibrated if, among shots with $q\approx x$, a fraction $x$ is wrong. A score can rank shots well and still be miscalibrated.
 
-\emph{Postselection.} Keeping the shots with $s\ge\lambda$ keeps a fraction $k(\lambda)$ of them, with error rate $R(\lambda)=\Pr(\text{wrong}\mid s\ge\lambda)$ among those kept; in selective classification $R$ is called the selective risk~\cite{geifman2017}. The natural way to set a cutoff, the loosest threshold whose measured error rate among kept shots is at most $\alpha$, has no guarantee: among the thresholds whose risk lies near $\alpha$, it selects one whose estimate came out low, so its true risk often exceeds $\alpha$. We call this the plug-in rule.
+\emph{Postselection.} Keeping the shots with $s\ge\lambda$ keeps a fraction $k(\lambda)$ of them, with error rate
+\begin{equation}
+R(\lambda)=\Pr(\text{wrong}\mid s\ge\lambda)
+\label{eq:risk}
+\end{equation}
+among those kept; in selective classification $R$ is called the selective risk~\cite{geifman2017}. The natural way to set a cutoff, the loosest threshold whose measured error rate among kept shots is at most $\alpha$, has no guarantee: among the thresholds whose risk lies near $\alpha$, it selects one whose estimate came out low, so its true risk often exceeds $\alpha$. We call this the plug-in rule.
 
 \emph{Learn-then-Test.} Learn-then-Test~\cite{angelopoulos2021ltt} turns the choice of a threshold into multiple testing. For each candidate threshold it tests the null hypothesis that the threshold's risk exceeds $\alpha$, with a p-value from labelled calibration data. A procedure that controls the family-wise error rate at $\delta$ then returns thresholds whose risks are all at most $\alpha$ with probability at least $1-\delta$. When the candidates are tested in an order fixed in advance, from strict to loose, and testing stops at the first failure, every test can be run at level $\delta$ without correction. The p-values are valid when the calibration shots are exchangeable with the shots the threshold is used on, and the candidates and their order are fixed without the calibration data. Section~\ref{sec:ltt} gives our implementation.
