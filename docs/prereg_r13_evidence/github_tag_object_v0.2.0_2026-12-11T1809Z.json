@@ -1,0 +1,24 @@
+{
+  "node_id": "TA_kwDOUpTkEdoAKDIxMTA3ZjYwMzlhZTBjOGQ0ODU4ZWY3ZDdjMDdiNDNlNzVmNDlmZjE",
+  "sha": "21107f6039ae0c8d4858ef7d7c07b43e75f49ff1",
+  "url": "https://api.github.com/repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/git/tags/21107f6039ae0c8d4858ef7d7c07b43e75f49ff1",
+  "tagger": {
+    "name": "AryanOberoi19",
+    "email": "aryanoberoi1909@gmail.com",
+    "date": "2026-11-17T11:21:42Z"
+  },
+  "object": {
+    "sha": "2afaa7a704fef699b2535f9913ecf4c82a4b279e",
+    "type": "commit",
+    "url": "https://api.github.com/repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/git/commits/2afaa7a704fef699b2535f9913ecf4c82a4b279e"
+  },
+  "tag": "v0.2.0",
+  "message": "Preregistration of the confirmatory r = 13 run (docs/prereg_r13.md)\n",
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

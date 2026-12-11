@@ -1,30 +1,84 @@
 # When the r = 13 preregistration became public
 
 The confirmatory analysis of the paper (section "Preregistered confirmatory analysis") was preregistered in
-`docs/prereg_r13.md`, added by commit `2afaa7a` and tagged `v0.2.0`. This file records, from GitHub's own server-side
-records, that the commit was on the public repository before the analysis was run.
+`docs/prereg_r13.md`, added by commit `2afaa7a704fef699b2535f9913ecf4c82a4b279e` and tagged `v0.2.0`. No external
+registry (OSF, AsPredicted) was used; the timing rests on GitHub's server-side records, preserved below by two
+independent archives and a Bitcoin-anchored timestamp.
 
 ## Timeline (UTC, 17 November 2026)
 
 | Time | Event | Source |
 |---|---|---|
-| 10:49:26 | Preregistration commit `2afaa7a` authored | git (author date, self-reported) |
-| 11:21:42 | Annotated tag `v0.2.0` (object `21107f6`) created locally, pointing to `2afaa7a` | git, GitHub release record |
-| **11:30:01** | **Branch `preprint` created on GitHub, pointing to `2afaa7a`** | GitHub event `27529924180` (CreateEvent); the next push on `preprint`, event `27493367370`, records `before: 2afaa7a` |
-| 11:34:13 | Results commit `42a5d29` authored (confirmatory run, `results/p6_confirmatory_r13.*`) | git (author date, self-reported) |
-| 11:48:32 | GitHub release `v0.2.0` published | GitHub release record, event `20386350252` |
-| 11:49:40 | Results commit `42a5d29` pushed to `preprint` (`before: 2afaa7a`, `head: 42a5d29`) | GitHub event `27493367370` (PushEvent) |
+| 10:49:26 | Preregistration commit `2afaa7a` authored | git author date (self-reported) |
+| 11:21:42 | Annotated tag `v0.2.0` (object `21107f6`) created locally, pointing to `2afaa7a` | tag object (self-reported) |
+| **11:30:01** | **Branch `preprint` created on GitHub at `2afaa7a`** | GitHub repository activity `50670248578` (`branch_creation`, `after: 2afaa7a`); GitHub event `27529924180` (CreateEvent) |
+| 11:34:13 | Results commit `42a5d29` authored (confirmatory run, `results/p6_confirmatory_r13.*`) | git author date (self-reported) |
+| 11:48:32 | GitHub release `v0.2.0` published | GitHub release record; event `20386350252` |
+| 11:49:39 | Results commit pushed to `preprint` (`before: 2afaa7a`, `after: 42a5d29`) | GitHub repository activity `50672503550` (`push`); event `27493367370` |
 
-The preregistration was public from 11:30:01 UTC. The results commit is dated after that, and its output files record the
-tag's commit hash (`results/p6_confirmatory_r13.md`, first line). The release page shows 11:48:32, which is when the
-release was published, not when the preregistration became public; cite the commit and the branch event, not the release
-date.
+What this shows: the preregistration commit was on the public repository from 11:30:01 UTC, and the results were pushed
+at 11:49:39 UTC, after it. The results files record the preregistration's commit hash (`results/p6_confirmatory_r13.md`,
+first line). What it cannot show: when the analysis was run on the author's machine; the results commit's own date
+(11:34:13) is self-reported. The release page's 11:48:32 is the release's publication time, not when the preregistration
+became public; cite the commit and the activity record, not the release date.
 
-## Raw records
+The same activity record has the repository's first push: branch `main` created at `0012a15` on 24 September 2026 at
+13:10:47 UTC, with the Learn-then-Test thresholds (`281a0d7`) pushed at 15:59:51 UTC and the transfer study (`e87d790`) at
+17:38:01 UTC that day.
 
-- `docs/prereg_r13_github_events.json`: `GET https://api.github.com/repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/events?per_page=100`, fetched 2026-12-10T21:51:28Z.
-- `docs/prereg_r13_github_release.json`: `GET .../releases/tags/v0.2.0`, fetched at the same time.
+## GitHub's records
 
-GitHub's events API returns only events from the last 30 days, so the events above stop being retrievable from GitHub
-around 17 December 2026. These files are copies kept in the repository; a copy is not independent evidence by itself.
-An archived snapshot of the same API URL by a third party (for example the Internet Archive) would be.
+Two GitHub endpoints carry these times. The events API (`/repos/{owner}/{repo}/events`) keeps only the last 30 days, so
+the 17 November events stop being served around 17 December 2026. The repository activity API
+(`/repos/{owner}/{repo}/activity`, the data behind the repository's Activity page) keeps the full history and still lists
+every push back to 24 September 2026.
+
+Raw copies, fetched with their HTTP response headers, are in `docs/prereg_r13_evidence/`:
+
+| File | Request |
+|---|---|
+| `github_activity_2026-12-11T1809Z.json` | `GET /repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/activity?per_page=100&direction=asc` |
+| `github_events_2026-12-10T2151Z.json`, `github_events_2026-12-11T1809Z.json` | `GET .../events?per_page=100` |
+| `github_release_v0.2.0_2026-12-10T2151Z.json`, `github_release_v0.2.0_2026-12-11T1809Z.json` | `GET .../releases/tags/v0.2.0` |
+| `github_tag_object_v0.2.0_2026-12-11T1809Z.json` | `GET .../git/tags/21107f6039ae0c8d4858ef7d7c07b43e75f49ff1` |
+| `github_commit_2afaa7a_2026-12-11T1809Z.json`, `github_commit_42a5d29_2026-12-11T1809Z.json` | `GET .../commits/{sha}` |
+| `github_repository_2026-12-11T1809Z.json` | `GET /repos/AryanOberoi19/calibrated-confidence-surface-code-decoders` (created 2026-09-24T12:48:59Z) |
+
+These copies are ours, so on their own they are not independent evidence. The archives below are.
+
+## Independent archives
+
+**Internet Archive (Wayback Machine)**, captured 11 December 2026 with Save Page Now and confirmed in its CDX index
+(HTTP 200):
+
+| Capture | URL |
+|---|---|
+| Activity API (contains the 11:30:01 and 11:49:39 entries) | https://web.archive.org/web/20261211180953/https://api.github.com/repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/activity?per_page=100&direction=asc |
+| Events API (contains the 30-day events above) | https://web.archive.org/web/20261211181034/https://api.github.com/repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/events?per_page=100 |
+| Release API for `v0.2.0` | https://web.archive.org/web/20261211181118/https://api.github.com/repos/AryanOberoi19/calibrated-confidence-surface-code-decoders/releases/tags/v0.2.0 |
+| Commit page for `2afaa7a` | https://web.archive.org/web/20261211181141/https://github.com/AryanOberoi19/calibrated-confidence-surface-code-decoders/commit/2afaa7a704fef699b2535f9913ecf4c82a4b279e |
+| Repository Activity page | https://web.archive.org/web/20261211181210/https://github.com/AryanOberoi19/calibrated-confidence-surface-code-decoders/activity |
+
+To see the raw JSON exactly as archived, insert `id_` after the capture time, e.g.
+`https://web.archive.org/web/20261211180953id_/https://api.github.com/...`.
+
+**Software Heritage**, "Save Code Now" request 2751281, visit of 2026-12-11T18:13:22.9Z (full):
+snapshot `swh:1:snp:4dd0aec6409aab631a893e35b0ab8370c0baa6e9`, which contains `refs/tags/v0.2.0` (release object
+`21107f6`, target `2afaa7a`), `refs/heads/preprint` (`17940d3`) and `refs/heads/main` (`570865d`). This was the first
+Software Heritage visit of the repository, so it proves that these objects existed by 11 December 2026, not the
+17 November time.
+
+## Bitcoin-anchored timestamp
+
+`docs/prereg_r13_evidence/SHA256SUMS` lists the SHA-256 of every `github_*` file above (its own SHA-256:
+`5f5f7ed542bbcf799f58fd77e9439530d85fcbb5e01958599af35383498ed701`). `SHA256SUMS.ots` is an OpenTimestamps proof of that
+hash, submitted on 11 December 2026 to three calendars (alice and bob at opentimestamps.org, finney at eternitywall.com).
+When made, the proof was pending: the calendars anchor it in a Bitcoin block within hours. To complete and check it:
+
+```bash
+pip install opentimestamps-client
+ots upgrade docs/prereg_r13_evidence/SHA256SUMS.ots   # once, after a few hours; rewrites the .ots with the Bitcoin path
+ots verify docs/prereg_r13_evidence/SHA256SUMS.ots    # needs a Bitcoin node, or check the block on a public explorer
+```
+
+It proves that these copies of GitHub's records existed by the anchoring block's time.
