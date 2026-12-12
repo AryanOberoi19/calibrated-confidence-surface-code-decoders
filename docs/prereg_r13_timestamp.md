@@ -73,12 +73,25 @@ Software Heritage visit of the repository, so it proves that these objects exist
 `docs/prereg_r13_evidence/SHA256SUMS` lists the SHA-256 of every `github_*` file above (its own SHA-256:
 `5f5f7ed542bbcf799f58fd77e9439530d85fcbb5e01958599af35383498ed701`). `SHA256SUMS.ots` is an OpenTimestamps proof of that
 hash, submitted on 11 December 2026 to three calendars (alice and bob at opentimestamps.org, finney at eternitywall.com).
-When made, the proof was pending: the calendars anchor it in a Bitcoin block within hours. To complete and check it:
+When made, the proof was pending. It was upgraded on 12 December 2026 (opentimestamps-client 0.8.0, `ots upgrade`) and
+now holds a Bitcoin attestation from each calendar:
+
+| Calendar | Bitcoin block | Block time (UTC) | Merkle root |
+|---|---|---|---|
+| alice.btc.calendar.opentimestamps.org | 979718 | 2026-12-11 19:52:34 | `f3c6fe3aebe6a4a23e48213bbf293a2ec6c45f9f9dd7869a10af0a7bd9164774` |
+| bob.btc.calendar.opentimestamps.org | 979720 | 2026-12-11 20:03:08 | `75ae74bdae36dd70e2e73dc0cfebc159854fab859a71316698679b86bf3502cf` |
+| finney.calendar.eternitywall.com | 979731 | 2026-12-11 23:08:17 | `bb8c0ccad363623306b3ae3ea38e04104238bc3b7b18d3fb18cff18dc064e1ab` |
+
+The merkle root that `ots info` gives for each block was compared with the block header served by blockstream.info on
+12 December 2026; all three agree. The earliest anchor, block 979718, shows that `SHA256SUMS`, and so every file it
+lists, existed by 19:52:34 UTC on 11 December 2026. To check it yourself:
 
 ```bash
 pip install opentimestamps-client
-ots upgrade docs/prereg_r13_evidence/SHA256SUMS.ots   # once, after a few hours; rewrites the .ots with the Bitcoin path
-ots verify docs/prereg_r13_evidence/SHA256SUMS.ots    # needs a Bitcoin node, or check the block on a public explorer
+ots info docs/prereg_r13_evidence/SHA256SUMS.ots      # lists the attestations and the merkle root of each block
+ots verify docs/prereg_r13_evidence/SHA256SUMS.ots    # needs a local Bitcoin node; otherwise compare each merkle root
+                                                      # with the block header on any public block explorer
 ```
 
-It proves that these copies of GitHub's records existed by the anchoring block's time.
+The proof dates these copies of GitHub's records. The date of the preregistration itself rests on GitHub's records and
+their Internet Archive and Software Heritage copies above.
