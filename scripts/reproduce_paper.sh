@@ -57,6 +57,7 @@ step_p6()  {                      # the preregistered run refuses to overwrite i
 }
 step_p7()  { run scripts/p7_budget.py; }
 step_p8()  { run scripts/p8_paper_extras.py; }   # derived numbers for the paper, from the result files above
+step_p9()  { run scripts/p9_reliability.py; }    # binned Test reliability for the paper figure (needs the cache)
 step_figs() { run scripts/paper_figures.py; }    # the paper figures (paper/figs), from the result files
 step_compare() {
   [ -e "$STAMP" ] || { echo "run the start step first"; exit 1; }
@@ -65,7 +66,7 @@ step_compare() {
   [ -e paper/claims.csv ] && run scripts/paper_numbers.py --check
 }
 
-ALL="m1 m4 m5 m6 p1 p2 p3 p4 p5 p6 p7 p8 figs"
+ALL="m1 m4 m5 m6 p1 p2 p3 p4 p5 p6 p7 p8 p9 figs"
 if [ $# -eq 0 ]; then set -- start check_cache $ALL compare; fi
 if [ "$1" = "--from-raw" ]; then shift; RAW_ONLY=""; set -- start raw $ALL compare; fi
 for s in "$@"; do

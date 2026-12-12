@@ -25,9 +25,13 @@ against that summary.
    of Test shots kept with uncertified experiments counted as 0, and significant exceedances, as in m4_summary.md.
 8. Exact posterior at r = 1 (results/m4_calibration.csv): pooled Test error, mean predicted error (raw q, weighted
    by Test shots) and their ratio, for the exact posterior and the MWPM gap on the same experiments.
+9. Grid sensitivity (results/m4_grid_sensitivity.csv): per score, prior, alpha and grid step, Learn-then-Test's
+   certified experiments, significant exceedances and fraction of all Test shots kept (uncertified experiments
+   counted as 0), and the change of the first and last from the 5% grid, as in m4_grid_sensitivity.md.
 
 Writes results/p8_paired_kept.csv, results/p8_shift_intervals.csv, results/p8_resplit_check.csv,
-results/p8_early_abort_gain.csv, results/p8_eps.csv, results/p8_scores.csv and results/p8_exact_r1.csv.
+results/p8_early_abort_gain.csv, results/p8_eps.csv, results/p8_scores.csv, results/p8_exact_r1.csv and
+results/p8_grid.csv.
 """
 import collections
 import pathlib
@@ -176,6 +180,26 @@ def exact_r1(df: pd.DataFrame) -> pd.DataFrame:
     return out.drop(columns="q_shots")
 
 
+def grid_sensitivity(df: pd.DataFrame) -> pd.DataFrame:
+    """Learn-then-Test on the 5%, 2% and 1% grids of keep fractions, with the change from the 5% grid."""
+    lt = df[df.rule == "ltt"]
+    rows = []
+    for (method, prior, alpha, step), g in lt.groupby(["method", "prior", "alpha", "grid_step"]):
+        cert = g[g.keep.notna()]
+        assert g.key.is_unique
+        rows.append({"method": method, "prior": prior, "alpha": alpha, "grid_step": step, "n": len(g),
+                     "certified": len(cert), "sig": int(cert.sig_exceed.sum()),
+                     "kept_all": cert.test_n.sum() / g.test_size.sum()})
+    out = pd.DataFrame(rows)
+    base = out[np.isclose(out.grid_step, 0.05)].set_index(["method", "prior", "alpha"])
+    ref = out.join(base[["certified", "kept_all"]], on=["method", "prior", "alpha"], rsuffix="_5")
+    out["d_certified"] = ref.certified - ref.certified_5
+    out["abs_d_certified"] = out.d_certified.abs()
+    out["d_kept_pp"] = 100 * (ref.kept_all - ref.kept_all_5)
+    out["abs_d_kept_pp"] = out.d_kept_pp.abs()
+    return out
+
+
 def main() -> None:
     paired_kept(pd.read_csv(RES / "p4_baselines.csv")).to_csv(RES / "p8_paired_kept.csv", index=False)
     s5 = shift_intervals(pd.read_csv(RES / "p5_shift_stats.csv")).assign(study="p5")
@@ -189,6 +213,7 @@ def main() -> None:
     eps_table().to_csv(RES / "p8_eps.csv", index=False)
     score_comparison(pd.read_csv(RES / "m4_guarantees.csv")).to_csv(RES / "p8_scores.csv", index=False)
     exact_r1(pd.read_csv(RES / "m4_calibration.csv")).to_csv(RES / "p8_exact_r1.csv", index=False)
+    grid_sensitivity(pd.read_csv(RES / "m4_grid_sensitivity.csv")).to_csv(RES / "p8_grid.csv", index=False)
 
 
 if __name__ == "__main__":

@@ -63,6 +63,8 @@ where the probability is over the Calibrate draw. The statement is per experimen
 
 \emph{Later shots.} A deployment calibrates first and uses the threshold on later shots. In a blocked split the first 40\% of each experiment's shots in file order form Train, the next 30\% Calibrate and the last 30\% Test.
 
+\emph{Grid of candidates.} The keep fractions are spaced by 5\%. We repeat the selection with spacings of 2\% and 1\%, on the same scores and splits.
+
 \subsection{Shift protocol}\label{sec:shiftmethod}
 
 To test whether a certificate transfers, we certify a threshold on a source experiment's Calibrate split and measure it on a target experiment's Test split. The axes are: \emph{patch} (another patch at the same distance, basis and round count; all ordered pairs), \emph{basis} (same patch and round count, other basis), \emph{pooled} (all other patches of the same distance, basis and round count pooled as the source), and \emph{simulation} (shots simulated from the experiment's own DEM and decoded with it as the source). Source equal to target is the in-distribution reference. We use $r\in\{1,10,30,50\}$ and two ways of moving a threshold: the source's threshold $\lambda$ itself, or the source's certified keep fraction applied to the target's own unlabelled scores.

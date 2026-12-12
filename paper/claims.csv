@@ -249,3 +249,41 @@ exactRatioMin,p8_exact_r1.csv,method == 'exact',ratio,min,,,{:.1f},"sec5 C1: obs
 exactRatioMax,p8_exact_r1.csv,method == 'exact',ratio,max,,,{:.1f},sec5 C1
 mwpmRoneRatioMin,p8_exact_r1.csv,method == 'mwpm_gap',ratio,min,,,{:.1f},sec5 C1
 mwpmRoneRatioMax,p8_exact_r1.csv,method == 'mwpm_gap',ratio,max,,,{:.1f},sec5 C1
+eceTempRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'temperature' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceTempRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'temperature' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceTempRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'temperature' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceTempSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'temperature' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceTempSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'temperature' and distance == 5 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+eceTempSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'temperature' and distance == 7 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},sec5 C1 table
+nllRawRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllRawRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllRawRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'raw' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllRawSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'raw' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllRawSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'raw' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllRawSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'raw' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllTempRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'temperature' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllTempRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'temperature' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllTempRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'temperature' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllTempSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'temperature' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllTempSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'temperature' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllTempSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'temperature' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllPlattRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'platt' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllPlattRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'platt' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllPlattRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'platt' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllPlattSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'platt' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllPlattSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'platt' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllPlattSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'platt' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllIsoRlDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllIsoRlDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllIsoRlDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllIsoSiDthree,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and distance == 3 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllIsoSiDfive,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and distance == 5 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+nllIsoSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and distance == 7 and rounds in [10, 30, 50]",nll,mean,,,{:.3f},"sec5 C1 table: NLL, nats per shot"
+gridCertDiffMax,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl',abs_d_certified,max,,,{:.0f},sec5 C2 grid: largest change in certified experiments from the 5% grid
+gridKeptDiffMax,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl',abs_d_kept_pp,max,,,{:.1f},sec5 C2 grid: largest change in share of Test shots kept (pp)
+gridSigAll,p8_grid.csv,"method == 'mwpm_gap' and prior == 'rl' and grid_step in [0.01, 0.02]",sig,sum,,,{:.0f},sec5 C2 grid: significant exceedances on the 2% and 1% grids
+gridSigOneD,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.01 and alpha == 0.03,sig,sum,,,{:.0f},sec5 C2 grid
+gridCertOneD,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.01 and alpha == 0.03,certified,sum,,,{:.0f},sec5 C2 grid
+gridSigOneE,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.01 and alpha == 0.1,sig,sum,,,{:.0f},sec5 C2 grid
+gridCertOneE,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.01 and alpha == 0.1,certified,sum,,,{:.0f},sec5 C2 grid
+gridCertFiveE,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.05 and alpha == 0.1,certified,sum,,,{:.0f},sec5 C2 grid

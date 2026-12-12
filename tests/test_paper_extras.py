@@ -174,3 +174,23 @@ def test_exact_r1_compares_the_same_experiments():
     n = out.pivot_table(index=["prior", "distance"], columns="method", values="n_exp")
     assert (n["exact"] == n["mwpm_gap"]).all() and set(out.distance) == {3, 5}
     assert np.allclose(out.ratio, out.test_err / out.mean_q) and (out.ratio > 1).all()
+
+
+# --- grid sensitivity ----------------------------------------------------------------------------------------------
+
+def test_grid_sensitivity_matches_m4_grid_summary():
+    out = px.grid_sensitivity(pd.read_csv(RES / "m4_grid_sensitivity.csv"))
+    got = {(r.method, f"{r.alpha:g}", f"{100 * r.grid_step:.0f}%"):
+           (f"{r.certified}/{r.n}", f"{100 * r.sig / r.certified if r.certified else 0:.1f}%", f"{r.kept_all:.3f}")
+           for r in out.itertuples()}
+    sections = {"MWPM gap": "mwpm_gap", "belief-matching gap": "bm_gap", "learned decoder": "nn"}
+    n = 0
+    for prefix, method in sections.items():
+        for _, cells in md_rows(RES / "m4_grid_sensitivity.md", prefix):
+            if len(cells) != 10 or "/" not in cells[2]:
+                continue
+            assert got[(method, cells[0], cells[1])] == (cells[2], cells[4], cells[5])
+            n += 1
+    assert n == 45
+    five = out[np.isclose(out.grid_step, 0.05)]
+    assert (five.d_certified == 0).all() and np.allclose(five.d_kept_pp, 0)

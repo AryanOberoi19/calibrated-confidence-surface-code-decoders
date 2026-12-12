@@ -1,24 +1,32 @@
 \section{Results}\label{sec:results}
 
-\subsection{Raw confidence is overconfident; recalibration removes most of it}\label{sec:c1}
-
-Table~\ref{tab:ece} gives the calibration error of the MWPM gap on Test. The raw probabilities are overconfident at every distance and under both priors: under the RL-optimized prior the ECE at $d=3$ falls from \eceRawRlDthree{} to \eceIsoRlDthree{} (in units of $10^{-3}$) after isotonic recalibration on Train, and under the SI1000 prior from \eceRawSiDthree{} to \eceIsoSiDthree. The raw error is larger under the SI1000 prior at every distance, so part of the miscalibration comes from the noise model rather than from approximate inference. The exact posterior at $r=1$, which removes approximate inference altogether, shows how large that part is: under the RL-optimized prior at $d=3$ it predicts a mean error of \exactQDthree\% where \exactErrDthree\% of Test shots fail (MWPM gap: \mwpmQRoneDthree\%), and over both priors and $d\in\{3,5\}$ the observed error is \exactRatioMin--\exactRatioMax{} times the exact posterior's prediction, against \mwpmRoneRatioMin--\mwpmRoneRatioMax{} times the MWPM gap's. At $r=1$, most of the overconfidence therefore comes from the noise model. That the uncorrelated matching gap is poorly calibrated is known from simulation~\cite{dentelski2026}; we report it here as context for what follows, which does not depend on calibration.
-
-\begin{table}[tb]
-\caption{\label{tab:ece}Expected calibration error ($\times10^{-3}$) of the MWPM gap on Test, mean over experiments with $r\in\{10,30,50\}$. Calibrators fitted on Train.}
+\begin{table*}[t]
+\caption{\label{tab:ece}Calibration of the MWPM gap on Test: expected calibration error (ECE, Eq.~(\ref{eq:ece}), $\times10^{-3}$) and negative log-likelihood (NLL, nats per shot), mean over experiments with $r\in\{10,30,50\}$. Calibrators fitted on Train.}
 \begin{ruledtabular}
-\begin{tabular}{llccc}
-Prior & Calibrator & $d=3$ & $d=5$ & $d=7$\\
+\begin{tabular}{llcccccc}
+ & & \multicolumn{3}{c}{ECE ($\times10^{-3}$)} & \multicolumn{3}{c}{NLL}\\
+Prior & Calibrator & $d=3$ & $d=5$ & $d=7$ & $d=3$ & $d=5$ & $d=7$\\
 \colrule
-RL-optimized & raw & \eceRawRlDthree & \eceRawRlDfive & \eceRawRlDseven\\
- & Platt & \ecePlattRlDthree & \ecePlattRlDfive & \ecePlattRlDseven\\
- & isotonic & \eceIsoRlDthree & \eceIsoRlDfive & \eceIsoRlDseven\\
-SI1000 & raw & \eceRawSiDthree & \eceRawSiDfive & \eceRawSiDseven\\
- & Platt & \ecePlattSiDthree & \ecePlattSiDfive & \ecePlattSiDseven\\
- & isotonic & \eceIsoSiDthree & \eceIsoSiDfive & \eceIsoSiDseven\\
+RL-optimized & raw & \eceRawRlDthree & \eceRawRlDfive & \eceRawRlDseven & \nllRawRlDthree & \nllRawRlDfive & \nllRawRlDseven\\
+ & temperature & \eceTempRlDthree & \eceTempRlDfive & \eceTempRlDseven & \nllTempRlDthree & \nllTempRlDfive & \nllTempRlDseven\\
+ & Platt & \ecePlattRlDthree & \ecePlattRlDfive & \ecePlattRlDseven & \nllPlattRlDthree & \nllPlattRlDfive & \nllPlattRlDseven\\
+ & isotonic & \eceIsoRlDthree & \eceIsoRlDfive & \eceIsoRlDseven & \nllIsoRlDthree & \nllIsoRlDfive & \nllIsoRlDseven\\
+SI1000 & raw & \eceRawSiDthree & \eceRawSiDfive & \eceRawSiDseven & \nllRawSiDthree & \nllRawSiDfive & \nllRawSiDseven\\
+ & temperature & \eceTempSiDthree & \eceTempSiDfive & \eceTempSiDseven & \nllTempSiDthree & \nllTempSiDfive & \nllTempSiDseven\\
+ & Platt & \ecePlattSiDthree & \ecePlattSiDfive & \ecePlattSiDseven & \nllPlattSiDthree & \nllPlattSiDfive & \nllPlattSiDseven\\
+ & isotonic & \eceIsoSiDthree & \eceIsoSiDfive & \eceIsoSiDseven & \nllIsoSiDthree & \nllIsoSiDfive & \nllIsoSiDseven\\
 \end{tabular}
 \end{ruledtabular}
-\end{table}
+\end{table*}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_reliability.pdf}
+\caption{\label{fig:reliability}Reliability of the MWPM gap on Test at $r=10$ (RL-optimized prior): observed error rate against mean predicted probability of error in ten equal-mass bins of $q$, with Test shots pooled over the experiments of each distance and calibrators fitted on each experiment's Train shots. Bars: two-sided 95\% Clopper--Pearson intervals. Open markers with arrows: bins with no Test error, drawn at their 95\% upper limit. Points above the dashed line are overconfident. Temperature scaling, not drawn, lies close to Platt scaling.}
+\end{figure*}
+
+\subsection{Raw confidence is overconfident; recalibration removes most of it}\label{sec:c1}
+
+Table~\ref{tab:ece} gives the calibration error of the MWPM gap on Test. The raw probabilities are overconfident at every distance and under both priors: under the RL-optimized prior the ECE at $d=3$ falls from \eceRawRlDthree{} to \eceIsoRlDthree{} (in units of $10^{-3}$) after isotonic recalibration on Train, and under the SI1000 prior from \eceRawSiDthree{} to \eceIsoSiDthree. Temperature scaling, a single fitted factor on the gap, does about as well as Platt scaling; at $d=3$ both leave a larger error than isotonic regression. The negative log-likelihood, which needs no binning, falls with every calibrator, and after recalibration the three calibrators and both priors reach almost the same value. Figure~\ref{fig:reliability} shows the miscalibration bin by bin at $r=10$: the raw probabilities lie below the observed error rate in every bin with a Test error, most of all for the most confident shots, while recalibrated probabilities lie close to the diagonal except in the most confident bins, where errors are few. The raw error is larger under the SI1000 prior at every distance, so part of the miscalibration comes from the noise model rather than from approximate inference. The exact posterior at $r=1$, which removes approximate inference altogether, shows how large that part is: under the RL-optimized prior at $d=3$ it predicts a mean error of \exactQDthree\% where \exactErrDthree\% of Test shots fail (MWPM gap: \mwpmQRoneDthree\%), and over both priors and $d\in\{3,5\}$ the observed error is \exactRatioMin--\exactRatioMax{} times the exact posterior's prediction, against \mwpmRoneRatioMin--\mwpmRoneRatioMax{} times the MWPM gap's. At $r=1$, most of the overconfidence therefore comes from the noise model. That the uncorrelated matching gap is poorly calibrated is known from simulation~\cite{dentelski2026}; we report it here as context for what follows, which does not depend on calibration.
 
 \subsection{Certified thresholds hold; uncertified rules do not}\label{sec:c2}
 
@@ -49,6 +57,8 @@ $10^{-1}$ & \ltSelE & \ltKeptE & \ltExcE & \ltSigE & \plugSelE & \plugSigE & \ra
 
 \emph{Statistical baselines.} All three certified baselines also respect the bound: their largest violation rates in the bootstrap world are \bonfMaxViol{} (Bonferroni), \sgrMaxViol{} (SGR) and \hbMaxViol{} (Hoeffding--Bentkus). None certifies more experiments than fixed-sequence testing with the exact binomial p-value: at $\alpha=10^{-2}$ they certify \bonfBaseCert, \sgrBaseCert{} and \hbBaseCert{} experiments against \ltBaseCert. On the experiments that both certify, they keep \bonfKeptLossC, \sgrKeptLossC{} and \hbKeptLossC{} percentage points fewer Test shots, and between \baseKeptLossMin{} and \baseKeptLossMax{} points fewer over the five $\alpha$ values.
 
+\emph{Grid of candidates.} A finer grid changes little. With keep fractions spaced by 2\% or 1\% instead of 5\%, the number of certified experiments changes by at most \gridCertDiffMax{} of \nExpMain{} (at $\alpha=10^{-1}$ the 1\% grid certifies \gridCertOneE{} instead of \gridCertFiveE), and the share of all Test shots kept, counting an uncertified experiment as keeping none, by at most \gridKeptDiffMax{} percentage points. The finer grids give \gridSigAll{} significant exceedances, \gridSigOneD{} of \gridCertOneD{} certified experiments at $\alpha=3\times10^{-2}$ and \gridSigOneE{} of \gridCertOneE{} at $\alpha=10^{-1}$, both on the 1\% grid. A one-sided test at the 5\% level flags up to 5\% of thresholds whose risk is exactly $\alpha$, so these are within what chance produces.
+
 \emph{Later shots.} With the blocked split, where the threshold is calibrated on earlier shots of a file and tested on later ones, the share of certified experiments with significant exceedance is at most \blockedLtMaxSig\% in every (score, prior, $\alpha$) cell, against at most \randomLtMaxSig\% with the random split. File order carries structure in the detection counts, mostly as steps between initialization-bitstring blocks (Appendix~\ref{app:order}), so this split changes both the acquisition time and the initialization bitstring; it is not a pure test over time.
 
 \subsection{The price of the certificate and the calibration budget}\label{sec:c3}
@@ -66,7 +76,23 @@ Where the score does reach $\alpha$, the number of labelled shots decides, and t
 
 \subsection{A better score keeps more shots under the same guarantee}\label{sec:scoresres}
 
-The certificate holds for any score fixed in advance; the score decides how many shots it keeps. On the \nBm{} experiments with $r\in\{1,10,30,50\}$ (RL-optimized prior), the belief-matching gap, which accounts for correlated error mechanisms, both decodes better than the MWPM gap (pooled Test logical error \bmErrDfiveTen\% against \mwpmErrDfiveTen\% at $d=5$, $r=10$) and ranks shots better. At $\alpha=10^{-2}$, Learn-then-Test with it certifies \bmCertC{} of these experiments, against \mwpmBmCertC{} with the MWPM gap, and keeps on average \bmKeptC\% of the Test shots against \mwpmBmKeptC\%, counting an uncertified experiment as keeping none; at $\alpha=10^{-1}$ it certifies \bmCertE{} against \mwpmBmCertE{} and keeps \bmKeptE\% against \mwpmBmKeptE\%. The learned decoder (Appendix~\ref{app:learned}), on the \nNn{} experiments at $d=3$, does the same: \nnCertC{} experiments certified against \mwpmNnCertC{} and \nnKeptC\% of Test shots kept against \mwpmNnKeptC\% at $\alpha=10^{-2}$, and \nnKeptE\% against \mwpmNnKeptE\% at $\alpha=10^{-1}$. Neither score's certified thresholds significantly exceeded $\alpha$ on Test: over the five $\alpha$ values the belief-matching gap had \bmSigAll{} and the learned decoder \nnSigAll{} significant exceedances.
+The certificate holds for any score fixed in advance; the score decides how many shots it keeps. Table~\ref{tab:scores} compares Learn-then-Test with two other scores against the MWPM gap on the same experiments (RL-optimized prior). The belief-matching gap, which accounts for correlated error mechanisms, decodes better than the MWPM gap (pooled Test logical error \bmErrDfiveTen\% against \mwpmErrDfiveTen\% at $d=5$, $r=10$) and ranks shots better: it certifies more experiments and keeps more Test shots at both targets in the table. The learned decoder (Appendix~\ref{app:learned}) does the same at $d=3$. The guarantee is unaffected: over the five $\alpha$ values the certified thresholds of the belief-matching gap had \bmSigAll{} and those of the learned decoder \nnSigAll{} significant exceedances on Test.
+
+\begin{table}[tb]
+\caption{\label{tab:scores}Learn-then-Test with three scores, RL-optimized prior. Each score is compared with the MWPM gap on the same experiments: the belief-matching gap on the \nBm{} experiments with $r\in\{1,10,30,50\}$, the learned decoder on the \nNn{} experiments at $d=3$. Cert.: experiments certified. Kept: share of all Test shots of these experiments that are kept, in percent, an uncertified experiment counting as keeping none.}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ & \multicolumn{2}{c}{$\alpha=10^{-2}$} & \multicolumn{2}{c}{$\alpha=10^{-1}$}\\
+Score & Cert. & Kept & Cert. & Kept\\
+\colrule
+Belief-matching gap & \bmCertC & \bmKeptC & \bmCertE & \bmKeptE\\
+MWPM gap & \mwpmBmCertC & \mwpmBmKeptC & \mwpmBmCertE & \mwpmBmKeptE\\
+\colrule
+Learned decoder & \nnCertC & \nnKeptC & \nnCertE & \nnKeptE\\
+MWPM gap & \mwpmNnCertC & \mwpmNnKeptC & \mwpmNnCertE & \mwpmNnKeptE\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 Ranking and calibration are separate properties. The learned decoder's raw output is close to calibrated (ECE \nnEceRawDthreeTen{} against \mwpmEceRawDthreeTen{}$\times10^{-3}$ for the MWPM gap at $d=3$, $r=10$), whereas the belief-matching gap's raw probabilities are further from calibrated than the MWPM gap's (\bmEceRawDfiveTen{} against \mwpmEceRawDfiveTen{}$\times10^{-3}$ at $d=5$, $r=10$) even though they rank shots better; isotonic recalibration on Train brings both down (\bmEceIsoDfiveTen{} and \mwpmEceIsoDfiveTen). For postselection it is the ranking that keeps shots; calibration matters only for reading a score's probabilities.
 

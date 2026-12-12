@@ -6,8 +6,11 @@
                   (results/p7_budget.csv; MWPM gap, RL-optimized prior).
   fig_shift.pdf   Share of certified source-target pairs failing on the target, with 90% cluster-bootstrap
                   intervals (results/p8_shift_intervals.csv; MWPM gap, RL-optimized prior, threshold moved as is).
+  fig_reliability.pdf  Observed Test error against mean q in ten equal-mass bins, raw and recalibrated, d = 3, 5, 7
+                  at r = 10 (results/p9_reliability.csv; MWPM gap, RL-optimized prior).
 
-Writes paper/figs/. Sized for one REVTeX column (3.4 in); fonts match the text (Computer Modern).
+Writes paper/figs/. Sized for one REVTeX column (3.4 in), fig_reliability for the page width (7.0 in); fonts match
+the text (Computer Modern).
 """
 import pathlib
 
@@ -26,6 +29,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 RES = REPO / "results"
 OUT = REPO / "paper" / "figs"
 COL_W = 3.4
+PAGE_W = 7.0
 ALPHAS = (1e-3, 3e-3, 1e-2, 3e-2, 1e-1)
 ALPHA_LABELS = (r"$10^{-3}$", r"$3{\times}10^{-3}$", r"$10^{-2}$", r"$3{\times}10^{-2}$", r"$10^{-1}$")
 GREY = "#7a7a7a"
@@ -124,12 +128,51 @@ def fig_shift():
     plt.close(fig)
 
 
+def fig_reliability():
+    r = pd.read_csv(RES / "p9_reliability.csv")
+    cals = [("raw", "raw", plotting.C[3], plotting.MK[3]), ("platt", "Platt", plotting.C[2], plotting.MK[2]),
+            ("isotonic", "isotonic", plotting.C[0], plotting.MK[0])]
+    lim = (1e-7, 0.7)
+    fig, axes = plt.subplots(1, 3, figsize=(PAGE_W, 2.35), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.17, top=0.86, wspace=0.08)   # saved width close to PAGE_W
+    for ax, (d, g) in zip(axes, r.groupby("distance")):
+        ax.plot(lim, lim, "--", color=GREY, lw=0.8, label="perfect calibration", zorder=1)
+        for cal, label, color, mk in cals:
+            v = g[g.calibrator == cal].sort_values("bin")
+            hit = v.errors.values > 0
+            ax.plot(v.mean_q[hit], v.err_rate[hit], "-", color=color, lw=0.8, zorder=2)
+            ax.errorbar(v.mean_q[hit], v.err_rate[hit], yerr=[v.err_rate[hit] - v.lo[hit], v.hi[hit] - v.err_rate[hit]],
+                        fmt=mk, color=color, ms=3.2, elinewidth=0.7, capsize=0, label=label, zorder=3)
+            for x, hi in zip(v.mean_q[~hit], v.hi[~hit]):     # no error in the bin: 95% upper limit
+                ax.plot(x, hi, mk, mfc="white", mec=color, ms=3.2, mew=0.7, zorder=3)
+                ax.annotate("", xy=(x, hi / 3), xytext=(x, hi), zorder=3,
+                            arrowprops={"arrowstyle": "-|>", "lw": 0.7, "color": color, "mutation_scale": 5,
+                                        "shrinkA": 1.6, "shrinkB": 0})
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(*lim)
+        ax.set_ylim(1e-5, lim[1])
+        ax.set_title(f"$d={d}$ ({g.n_exp.iloc[0]} experiments)")
+        ax.set_xticks([1e-7, 1e-5, 1e-3, 1e-1])
+        ax.set_yticks([1e-5, 1e-4, 1e-3, 1e-2, 1e-1])
+        ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    axes[0].set_ylabel("observed error rate in bin")
+    axes[1].set_xlabel("mean predicted probability of error $q$ in bin")
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h[1:] + h[:1], lab[1:] + lab[:1], loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=4,
+               handletextpad=0.3, columnspacing=1.6, borderaxespad=0)
+    fig.savefig(OUT / "fig_reliability.pdf", metadata=META)
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     style()
     fig_rules()
     fig_budget()
     fig_shift()
+    fig_reliability()
 
 
 if __name__ == "__main__":
