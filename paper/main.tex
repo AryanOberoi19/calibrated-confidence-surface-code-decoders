@@ -11,11 +11,10 @@
 
 \begin{document}
 
-% Working title; the title is Aryan's decision (plan A11).
 \title{Certified abort thresholds for surface-code decoders: guarantees and their limits on Willow data}
 \author{Aryan Oberoi}
 \email{aryanoberoi1909@gmail.com}
-\noaffiliation  % affiliation to be decided (plan A13)
+\noaffiliation
 
 \begin{abstract}
 Postselecting the shots of an error-corrected memory on the decoder's confidence lowers the logical error rate of the kept shots, but the cutoff is usually chosen from point estimates on the same data, with no statement about the error rate it will deliver. We put a finite-sample certificate on it. On Google Quantum AI's public release of \nExpAll{} surface-code memory experiments on the 105-qubit Willow processor, we choose abort thresholds on the matching gap with Learn-then-Test, so that the error rate among kept shots is at most $\alpha$ with probability at least 95\%, provided the calibration and test shots of an experiment are exchangeable. Across \nExpMain{} experiments and five targets from $\alpha=10^{-3}$ to $10^{-1}$, no certified threshold significantly exceeded $\alpha$ on held-out shots, while trusting the decoder's raw probability of error did so in \rawSigA\% to \rawSigE\% of experiments. The guarantee held over resampled calibration sets, against three certified baselines, when calibrating on earlier shots and testing on later ones, and in a preregistered run on \nExpHeld{} experiments held out from every calibration and threshold choice. It costs \plugKeptDiffMin{} to \plugKeptDiffMax{} percentage points of kept shots against an uncertified rule; where the score can reach $\alpha$, the number of labelled shots decides whether it can be certified, and we give the budget. Certificates do not transfer: a threshold certified on one experiment and used on another patch or basis, or certified on simulated shots and used on hardware, fails on the target in \shiftBasisC\% to \shiftSimC\% of pairs at $\alpha=10^{-2}$, and shots from different experiments are not exchangeable. Certified postselection is practical when the labelled shots come from the same run.
@@ -38,7 +37,6 @@ We thank Google Quantum AI for making the Willow surface-code data public.
 
 \section*{Data Availability}
 The experimental data are Google Quantum AI's public release~\cite{willowdata}. The code, the split manifest, every result file quoted in this paper and a script that reproduces the numbers and figures are available at Ref.~\cite{repo}. Our code and first results have been public there since 24 September 2026. The preregistration of the confirmatory analysis (Sec.~\ref{sec:confirm}) is commit \texttt{2afaa7a} (tag \texttt{v0.2.0}). GitHub's activity record for the repository shows that commit on the public repository from 11:30:01 UTC on 17 November 2026 and the confirmatory results pushed at 11:49:39 UTC. The record is archived by the Internet Archive~\cite{waybackactivity} and the repository by Software Heritage~\cite{swhsnapshot}; both, with GitHub's raw responses, are documented with the code.
-% At submission: add the Zenodo DOI of the archived release (plan A10).
 
 \appendix
 \input{appendix}
