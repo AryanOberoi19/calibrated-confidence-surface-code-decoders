@@ -1,8 +1,8 @@
-# A2: shot order and independence
+# Shot order and independence
 
 420 experiments, 50,000 shots each, in file order. Method and classification rules: `scripts/p1_shot_order.py` (fixed before the data were read). x1 = detection events per shot; x2 = MWPM (RL prior) decoder-error indicator.
 
-**Case 2.** Block heterogeneity or trend rejects widely: file order carries drift. A3 is read as a temporal test. A test on the decoder-error indicator (x2) rejects more often than chance, so the structure reaches the error rate.
+**Case 2.** Block heterogeneity or trend rejects widely: file order carries drift. The blocked split (p2) is read as a temporal test. A test on the decoder-error indicator (x2) rejects more often than chance, so the structure reaches the error rate.
 
 ## Rejections per test
 

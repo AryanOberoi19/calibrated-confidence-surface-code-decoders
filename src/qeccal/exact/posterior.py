@@ -1,4 +1,4 @@
-"""Exact posterior P(observable flip | detection events) under a DEM, for small instances (spec section 8.3).
+"""Exact posterior P(observable flip | detection events) under a DEM, for small instances.
 
 Keeps a probability table over every (detector bits, observable bit) pattern and folds in the error
 mechanisms one at a time: with probability p a mechanism fires and XORs its pattern into the state.

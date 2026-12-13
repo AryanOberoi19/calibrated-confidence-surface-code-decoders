@@ -1,12 +1,12 @@
-"""Calibration and selective-risk metrics for q = a method's probability that its own prediction is wrong
-(spec sections 8.3 and 8.5). `wrong` is 1[prediction != actual observable flip]."""
+"""Calibration and selective-risk metrics for q = a method's probability that its own prediction is wrong.
+`wrong` is 1[prediction != actual observable flip]."""
 from __future__ import annotations
 
 import numpy as np
 
 
 def _order_most_doubtful_first(q, rng):
-    """Indices sorted by q descending; ties broken at random (spec 8.5: committed seed via rng)."""
+    """Indices sorted by q descending; ties broken at random (seeded through rng)."""
     q = np.asarray(q, dtype=np.float64)
     return np.lexsort((rng.random(q.size), -q))
 

@@ -1,4 +1,4 @@
-"""Shot-order diagnostics (plan A2): each test is calibrated on i.i.d. data and has power on planted structure."""
+"""Shot-order diagnostics: each test is calibrated on i.i.d. data and has power on planted structure."""
 import numpy as np
 
 from qeccal.diagnostics.order import autocorr, block_heterogeneity, block_variance_ratio, ljung_box, runs_test, trend

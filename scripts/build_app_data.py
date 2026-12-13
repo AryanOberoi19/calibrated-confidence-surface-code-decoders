@@ -17,7 +17,7 @@ import pathlib
 import numpy as np
 
 from qeccal.calibration import CALIBRATORS, reliability, score_from_q
-from qeccal.data import PATHWAYS, get_experiment, list_experiments, split_indices
+from qeccal.data import PATHWAYS, list_experiments, split_indices
 from qeccal.guarantees import KEEP_GRID, thresholds
 from qeccal.soft.cache import cache_path, load
 

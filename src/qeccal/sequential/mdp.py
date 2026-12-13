@@ -1,4 +1,4 @@
-"""Early abort as optimal stopping, learned from logged shots (spec section 8.8).
+"""Early abort as optimal stopping, learned from logged shots.
 
 A shot of an r-round run passes checkpoints t_1 < ... < t_K < r. At checkpoint k the state is (k, b), with b the
 bin of the prefix gap; the actions are abort (the shot ends, reward 0) and continue (reward -rho for each round

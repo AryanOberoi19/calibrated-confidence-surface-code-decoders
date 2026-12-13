@@ -42,9 +42,9 @@ git commit -m "Initial skeleton"
 
 ## Second environment: Linux VM (17 November 2026)
 
-Used for the arXiv v1 work: a Linux aarch64 VM on this Mac (4 cores, 3 GB RAM) with CPython 3.12.15 installed by `uv`, and the packages of `requirements.txt` at their pinned versions. `pymatching` 2.4.0 has no Linux aarch64 wheel and builds from source.
+Used for the later analyses: a Linux aarch64 VM on this Mac (4 cores, 3 GB RAM) with CPython 3.12.15 installed by `uv`, and the packages of `requirements.txt` at their pinned versions. `pymatching` 2.4.0 has no Linux aarch64 wheel and builds from source.
 
-`torch` is not installed there: download.pytorch.org is not reachable from the VM, and the PyPI aarch64 wheel pulls about twenty CUDA packages that do not fit on the VM's disk. So `tests/test_learned.py` is skipped there (every other test passes), and `scripts/m3_learned.py` cannot run there. The arXiv v1 plan does not retrain the learned decoder; its cached scores are used as they are. Run the full suite on macOS with the `.venv` above to include the learned-decoder test.
+`torch` is not installed there: download.pytorch.org is not reachable from the VM, and the PyPI aarch64 wheel pulls about twenty CUDA packages that do not fit on the VM's disk. So `tests/test_learned.py` is skipped there (every other test passes), and `scripts/m3_learned.py` cannot run there. The learned decoder is not retrained there; its cached scores are used as they are. Run the full suite on macOS with the `.venv` above to include the learned-decoder test.
 
 Regression against the CSVs committed from macOS (tag `v0.1.0`), rerun on 17 November 2026:
 

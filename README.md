@@ -1,12 +1,23 @@
 # qec-decoder-calibration
 
-Calibrated confidence and certified abort thresholds for surface-code decoders, evaluated on Google's public Willow hardware data.
+Code and results for a study of decoder confidence and certified postselection on Google Quantum AI's public Willow surface-code data (420 memory experiments on the 105-qubit processor). Abort thresholds on a decoder's confidence score are chosen with Learn-then-Test, so that the logical error rate among kept shots is at most alpha with probability at least 1 - delta. The study tests that guarantee on held-out shots, measures what it costs in kept shots, and tests whether a certificate survives a move to another experiment. The paper is in `paper/` (arXiv link to follow).
 
 **Live app:** https://calibrated-qec-decoders.streamlit.app
 
-## Status
+## Contents
 
-All milestones done (M0–M6). Three confidence scores are compared: the MWPM logical gap (all 420 experiments), a belief-matching gap (112 experiments, r in 1/10/30/50) and a small learned decoder (72 experiments at d=3). Calibration and certified thresholds (RQ1, RQ2): `results/m4_summary.md`; drift, including keep-fraction transfer (RQ3): `results/m5_summary.md`; early abort learned by Q-iteration and certified by Learn-then-Test (M6, extension): `results/m6_summary.md`. The app is deployed at https://calibrated-qec-decoders.streamlit.app. 
+Three confidence scores are compared: the MWPM logical gap (all 420 experiments), a belief-matching gap (112 experiments, r in 1/10/30/50) and a small learned decoder (72 experiments at d = 3). The scripts are numbered by stage:
+
+| Stage | What it does | Summary |
+|---|---|---|
+| m0 | pipeline check: a surface-code threshold in simulation | `results/m0_threshold.png` |
+| m1 | every experiment decoded with PyMatching, beside Google's released predictions | `results/m1_summary.md` |
+| m2 | per-shot soft outputs: MWPM gap, exact posterior at r = 1, belief-matching gap | `results/m2_summary.md` |
+| m3 | the learned decoder at d = 3 | `results/m3_learned.csv` |
+| m4 | calibration on Test, and certified thresholds against uncertified rules | `results/m4_summary.md` |
+| m5 | certificates moved between experiments (shift study) | `results/m5_summary.md` |
+| m6 | early abort, learned by Q-iteration and certified by Learn-then-Test | `results/m6_summary.md` |
+| p1 to p9 | the paper's checks: shot order (p1, p1b), blocked split (p2), validity over calibration draws (p3), statistical baselines (p4), shift statistics (p5), the preregistered confirmatory run (p6, `docs/prereg_r13.md`), calibration budget (p7), numbers derived from the result files (p8), reliability data (p9) | `results/p*` |
 
 ## Quick start
 
@@ -14,7 +25,7 @@ All milestones done (M0–M6). Three confidence scores are compared: the MWPM lo
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 python scripts/check_env.py                    # environment check
-python scripts/m0_threshold.py                 # M0 threshold plot -> results/
+python scripts/m0_threshold.py                 # m0: surface-code threshold in simulation -> results/
 # data: download, verify and extract as in docs/data.md, then
 python scripts/make_splits.py                  # rewrites splits/splits_v1.json (already committed)
 python scripts/m1_baselines.py                 # PyMatching vs Google's decoders, all 420 experiments (~12 min on an M4 Pro)
@@ -25,16 +36,24 @@ python scripts/m2_summary.py                   # error vs discard and calibratio
 python scripts/m2_belief_gap.py                # belief-matching gap, RL prior, r in 1/10/30/50 (~1.5 h on 10 cores)
 python scripts/m3_learned.py all               # learned decoder at d=3: pretrain, fine-tune, infer (MPS, ~40 min)
 python scripts/m4_calibrate_certify.py         # calibrators (Train), Learn-then-Test (Calibrate), evaluation (Test)
-python scripts/m4_summary.py                   # RQ1 / RQ2 tables and figures -> results/
-python scripts/m5_drift.py                     # RQ3: certify on a source, evaluate on a shifted target (~2 min)
-python scripts/m5_summary.py                   # RQ3 tables and figures -> results/
-python scripts/m6_prefix_gaps.py               # M6: prefix gaps for early abort, r in 10/30/50 (~2 min on 10 workers)
-python scripts/m6_early_abort.py               # M6: policies (Q-iteration), Learn-then-Test, evaluation on Test
-python scripts/m6_drift.py                     # M6: certified policies under shift, as in M5 (~3 min)
-python scripts/m6_summary.py                   # M6 tables and figures -> results/
+python scripts/m4_summary.py                   # calibration and certified-threshold tables and figures -> results/
+python scripts/m5_drift.py                     # shift study: certify on a source, evaluate on a shifted target (~2 min)
+python scripts/m5_summary.py                   # shift-study tables and figures -> results/
+python scripts/m6_prefix_gaps.py               # m6: prefix gaps for early abort, r in 10/30/50 (~2 min on 10 workers)
+python scripts/m6_early_abort.py               # m6: policies (Q-iteration), Learn-then-Test, evaluation on Test
+python scripts/m6_drift.py                     # m6: certified policies under shift, as in m5 (~3 min)
+python scripts/m6_summary.py                   # m6 tables and figures -> results/
 python scripts/build_app_data.py               # small committed data for the web app -> app/data/
 streamlit run app/streamlit_app.py             # web app (deployment: docs/app.md)
 python -m pytest -q
+```
+
+The paper's checks (`p1` to `p9`, in the order of `scripts/reproduce_paper.sh`), then its numbers, figures and PDF:
+
+```bash
+python scripts/paper_numbers.py                # paper/numbers.tex from paper/claims.csv and results/
+python scripts/paper_figures.py                # paper/figs/
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
 Details: `docs/environment.md` (setup) and `docs/data.md` (dataset).
@@ -54,7 +73,7 @@ Code: MIT (`LICENSE`). Derived data and figures (`results/`, `splits/`, `app/dat
 ## Layout
 
 ```
-docs/          environment.md, data.md, generated data inventory
+docs/          environment, data, reproduction, the preregistration and its timestamp evidence
 data/raw/      the extracted Zenodo archive (git-ignored)
 splits/        committed split manifest (seed, shares, per-experiment checksums)
 src/qeccal/    data, dem, decoders, exact, soft, calibration, guarantees, learned, sequential
@@ -62,11 +81,13 @@ scripts/       one script per figure or table; check_env, inspect_archive, m0_th
 notebooks/     exploration only, never load-bearing
 results/       committed metrics and figures
 app/           Streamlit web app and its data (docs/app.md)
+paper/         the paper (REVTeX), its claims table and generated numbers
 tests/         pytest
 ```
 
-## Rules (from the spec)
+## Conventions
 
 - Never tune on the Test split; the score is frozen before the Calibrate split is opened.
 - Every figure and table is regenerated by one script in `scripts/`.
+- Every number in the paper is generated from the result files (`paper/claims.csv` to `paper/numbers.tex`) and checked by the tests.
 - Every rate is reported with its shot count.

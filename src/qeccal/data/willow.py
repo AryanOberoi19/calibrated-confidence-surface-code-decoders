@@ -18,7 +18,6 @@ import json
 import os
 import pathlib
 import re
-from collections.abc import Iterable
 
 import numpy as np
 import stim

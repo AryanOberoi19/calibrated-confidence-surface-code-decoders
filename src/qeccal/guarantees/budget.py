@@ -1,4 +1,4 @@
-"""Calibration budget (arXiv v1 plan, task A8): how many labelled shots a certificate needs.
+"""Calibration budget: how many labelled shots a certificate needs.
 
 A threshold whose true risk among kept shots is R is certified at level alpha when the binomial p-value
 P(Bin(m, alpha) <= e) is at most delta, with m kept calibration shots and e errors among them. The functions

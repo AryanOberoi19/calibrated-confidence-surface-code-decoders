@@ -1,4 +1,4 @@
-"""Sensitivity of the Learn-then-Test results to the threshold grid (report, item 8 of the October 2026 revision).
+"""Sensitivity of the Learn-then-Test results to the threshold grid.
 
 The main run (scripts/m4_calibrate_certify.py) uses a grid of keep fractions k = 5%, 10%, ..., 100% of Train shots.
 The headline "price of the certificate" (Learn-then-Test against the plug-in rule) is 2-3 percentage points of kept

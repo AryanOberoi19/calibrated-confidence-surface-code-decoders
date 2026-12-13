@@ -1,4 +1,4 @@
-"""Validity of threshold rules over repeated calibration draws (plan A4).
+"""Validity of threshold rules over repeated calibration draws.
 
 Populations are given as band counts: band 0 holds the shots kept by the strictest threshold, band j the shots
 first kept at threshold j. Each population below has 20 thresholds keeping 5%, 10%, ..., 100% of 30,000 shots,

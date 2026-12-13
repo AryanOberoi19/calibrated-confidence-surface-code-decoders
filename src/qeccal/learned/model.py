@@ -1,4 +1,4 @@
-"""A small recurrent decoder (spec section 8.3, M3): AlphaQubit's recipe at distance 3 (pre-train on simulated
+"""A small recurrent decoder (M3): AlphaQubit's recipe at distance 3 (pre-train on simulated
 shots, fine-tune on hardware), not its architecture.
 
 Per time step the input is the step's detection events, two flags (first step, last step) and learned

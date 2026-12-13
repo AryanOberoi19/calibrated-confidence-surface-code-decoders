@@ -2,7 +2,7 @@
 
 ## Source
 
-Google Quantum AI, *Data for "Quantum error correction below the surface code threshold"*, Zenodo record [10.5281/zenodo.13273331](https://doi.org/10.5281/zenodo.13273331), v1.0.0, 26 Aug 2024, licence CC BY 4.0. Cite the dataset and the paper (arXiv:2408.13687; Nature 638, 920–926, 2025) in the report.
+Google Quantum AI, *Data for "Quantum error correction below the surface code threshold"*, Zenodo record [10.5281/zenodo.13273331](https://doi.org/10.5281/zenodo.13273331), v1.0.0, 26 Aug 2024, licence CC BY 4.0. Cite the dataset and the paper (arXiv:2408.13687; Nature 638, 920–926, 2025) in any work that uses it.
 
 ## Download
 
@@ -24,7 +24,7 @@ Both scripts read the zip. After them, extract the zip into `data/raw/`; everyth
 
 ## Confirmed facts (from the inventory, the archive README and data_checks)
 
-| Question (spec section 14) | Answer |
+| Question | Answer |
 |---|---|
 | Directory layout | `google_105Q_surface_code_d3_d5_d7/d<d>_at_q<r>_<c>/<X or Z>/r<NN>/`, where the round count is zero-padded (`r01`). Each directory has a `decoding_results/<pathway>/` subfolder. There are 420 experiment directories, plus a `README/` folder holding README.md and two PNGs. |
 | File holding the ground-truth logical flips | `obs_flips_actual.b8`: 1 observable, 1 byte per shot, bit 0. |

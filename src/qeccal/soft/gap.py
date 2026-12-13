@@ -1,4 +1,4 @@
-"""Logical gap for minimum-weight perfect matching (spec section 8.3).
+"""Logical gap for minimum-weight perfect matching.
 
 Construction: the logical observable becomes one extra detector node N. Every DEM component that flips the
 observable gets N added to its detectors. Decoding a shot twice, with N's bit forced to 0 and to 1, gives
@@ -94,7 +94,7 @@ class LogicalGap:
 
 def sample_gap(dem: stim.DetectorErrorModel, shots: int, seed: int):
     """Simulate shots from the DEM itself and decode them: (gap, wrong) as if the DEM were the true noise.
-    Used as the source side of the simulation-to-hardware shift (spec section 8.7)."""
+    Used as the source side of the simulation-to-hardware shift."""
     det, obs, _ = dem.compile_sampler(seed=seed).sample(shots)
     pred, gap = LogicalGap(dem).decode(det)
     return gap, pred != obs[:, 0]

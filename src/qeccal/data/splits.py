@@ -1,4 +1,4 @@
-"""Train / Calibrate / Test split of the shots in each experiment (spec section 8.4), fixed once.
+"""Train / Calibrate / Test split of the shots in each experiment, fixed once.
 
 Decisions (docs/data.md, 24 Sep 2026):
   * 40 / 30 / 30 per experiment, by a seeded random permutation of shot indices.

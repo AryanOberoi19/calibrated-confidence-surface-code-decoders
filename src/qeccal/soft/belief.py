@@ -1,4 +1,4 @@
-"""Belief-matching gap (spec section 8.3).
+"""Belief-matching gap.
 
 The `beliefmatching` package returns predictions only (and skips matching entirely when BP converges), so
 the gap is reimplemented here:

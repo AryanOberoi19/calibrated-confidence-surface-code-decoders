@@ -4,7 +4,7 @@ Usage:
     python scripts/inspect_archive.py data/raw/google_105Q_surface_code_d3_d5_d7.zip
     python scripts/inspect_archive.py <zip> --md5      # also verify the download checksum (reads 5.7 GB)
 
-Answers the open questions in spec section 14 (items 3-4) from the archive itself:
+Answers these questions from the archive itself:
   * which files each experiment directory contains (label file? noisy circuit? DEM? predictions?),
     including decoder outputs under <exp>/decoding_results/<pathway>/
   * distances, chip patches, bases and round counts present
@@ -199,13 +199,13 @@ def main():
         lines.append("none")
 
     lines += ["", "## Checks", ""]
-    lines.append(f"- Label file candidates (name contains 'obs' and 'actual'): "
+    lines.append("- Label file candidates (name contains 'obs' and 'actual'): "
                  + (", ".join(f"`{f}`" for f in all_files if "obs" in f and "predict" not in f) or "**none found** - read the README"))
     dems = [f for f in all_files if f.endswith(".dem")] + (["`<pathway>/error_model.dem`"] if pw_files.get("error_model.dem") else [])
-    lines.append(f"- Noisy circuit or DEM present: "
+    lines.append("- Noisy circuit or DEM present: "
                  + (", ".join([f"`{f}`" for f in all_files if "noisy" in f and f.endswith(".stim")] + dems)
                     or "no (build the prior DEM from circuit_ideal.stim + SI1000)"))
-    lines.append(f"- Decoder predictions present: "
+    lines.append("- Decoder predictions present: "
                  + (f"yes, {len(pw_count)} pathways (see above)" if any("predict" in f for f in pw_files)
                     else ", ".join(f"`{f}`" for f in all_files if "predict" in f) or "no (validate against the paper's rates)"))
     mism = [c["dir"] for c in configs if isinstance(c["shots"], list)]

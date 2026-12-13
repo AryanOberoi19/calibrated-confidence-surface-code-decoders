@@ -1,4 +1,4 @@
-"""Tests for structure in the order of shots within one experiment file (plan A2).
+"""Tests for structure in the order of shots within one experiment file.
 
 The binomial p-value of Learn-then-Test assumes the shots are independent. These functions look for the
 two ways file order could break that: slow drift (block means vary more than a random order would give,

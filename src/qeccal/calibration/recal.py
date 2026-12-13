@@ -1,4 +1,4 @@
-"""Post-hoc calibrators (spec section 8.5), fitted on the Train split only.
+"""Post-hoc calibrators, fitted on the Train split only.
 
 Every soft output is reduced to a confidence score s = log((1 - q) / q), the log-odds that the prediction is
 right; for the MWPM gap, s is the gap itself. A calibrator maps s to a new q = P(prediction wrong):

@@ -1,6 +1,6 @@
-"""M4: post-hoc calibration (RQ1) and certified abort thresholds (RQ2), per experiment.
+"""M4: post-hoc calibration and certified abort thresholds, per experiment.
 
-Split discipline (spec 8.4): calibrators and the threshold grid are fitted on Train; Calibrate is used only
+Split discipline: calibrators and the threshold grid are fitted on Train; Calibrate is used only
 to select thresholds; Test only to evaluate. r = 13 has no Calibrate or Test shots and is skipped.
 
 Score s per shot: the MWPM gap, the belief-matching gap (RL prior, r in 1, 10, 30, 50; scripts/m2_belief_gap.py),

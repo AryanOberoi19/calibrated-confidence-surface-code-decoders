@@ -17,7 +17,6 @@ import csv
 import pathlib
 import time
 
-import numpy as np
 import pymatching
 
 from qeccal.data import PATHWAYS, PRIOR_PATHWAY, get_experiment, list_experiments

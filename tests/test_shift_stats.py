@@ -1,4 +1,4 @@
-"""Shift statistics that respect dependence between pairs (plan A6)."""
+"""Shift statistics that respect dependence between pairs."""
 import numpy as np
 from scipy.stats import binom
 

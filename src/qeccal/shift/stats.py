@@ -1,4 +1,4 @@
-"""Shift statistics that respect dependence between source-target pairs (arXiv v1 plan, task A6).
+"""Shift statistics that respect dependence between source-target pairs.
 
 The M5 drift table counts pairs, but pairs that share a source (or a target) patch are not independent, so a
 share of failing pairs is not a binomial rate. These functions give each pair a proper p-value, control the

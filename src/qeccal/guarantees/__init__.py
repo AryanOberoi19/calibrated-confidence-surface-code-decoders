@@ -1,4 +1,4 @@
-"""Finite-sample guarantees on the post-selected logical error rate: Learn-then-Test (spec section 8.6)."""
+"""Finite-sample guarantees on the post-selected logical error rate: Learn-then-Test."""
 from .ltt import KEEP_GRID, certify, cp_lower, evaluate, learn_then_test, loosest_where, p_value, start_keep, threshold_for_keep, thresholds
 from .baselines import bonferroni, hb_p_value, ltt_hb, sgr
 

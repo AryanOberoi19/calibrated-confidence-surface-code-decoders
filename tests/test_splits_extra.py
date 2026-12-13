@@ -1,4 +1,4 @@
-"""Extra splits for the arXiv v1 robustness work (plan A3, A7)."""
+"""Extra splits: the blocked split and the confirmatory split."""
 import numpy as np
 
 from qeccal.data.splits_extra import blocked_indices

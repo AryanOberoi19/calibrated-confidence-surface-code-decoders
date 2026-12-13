@@ -1,4 +1,4 @@
-"""Learn-then-Test threshold selection with fixed-sequence testing (spec section 8.6).
+"""Learn-then-Test threshold selection with fixed-sequence testing.
 
 Target: P( R(lambda_hat) <= alpha ) >= 1 - delta over the draw of the Calibrate split, where R(lambda) is the
 logical error rate among shots kept at threshold lambda (keep a shot if its score s >= lambda) for one

@@ -1,5 +1,5 @@
-"""M6 drift: does a certified early-abort policy survive a shift from source to target? (spec 8.8; the RQ3 test
-of M5, repeated for policies)
+"""M6 drift: does a certified early-abort policy survive a shift from source to target? (the
+shift test of M5, repeated for policies)
 
 For every (source, target) pair with r in 10, 30 and 50 (MWPM gap and prefix gap, RL prior): fit the bins and learn
 the policy family on the source Train split, certify one policy with Learn-then-Test on the source Calibrate split

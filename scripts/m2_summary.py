@@ -1,6 +1,6 @@
 """M2 summary on the Train split: does postselecting on q reduce logical error, and how calibrated is raw q?
 
-Reads the per-shot cache from scripts/m2_soft_outputs.py. Train split only (spec 8.4): Calibrate and Test
+Reads the per-shot cache from scripts/m2_soft_outputs.py. Train split only: Calibrate and Test
 stay untouched until the score functions are frozen in M4. r = 13 has no Train shots and drops out.
 
     python scripts/m2_summary.py

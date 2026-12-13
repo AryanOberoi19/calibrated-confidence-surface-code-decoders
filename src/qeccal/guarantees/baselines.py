@@ -1,4 +1,4 @@
-"""Certified-threshold baselines for comparison with fixed-sequence Learn-then-Test (arXiv v1 plan, task A5).
+"""Certified-threshold baselines for comparison with fixed-sequence Learn-then-Test.
 
 All share Learn-then-Test's start rule (ltt.start_keep): thresholds stricter than the start are never tested.
   bonferroni  test every threshold from the start at delta / m (m = thresholds from the start on); deploy the

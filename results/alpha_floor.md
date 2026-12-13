@@ -10,4 +10,4 @@ delta = 0.05; Calibrate sizes from `splits/splits_v1.json` (r=13 has no Calibrat
 | d=5, one round count, 8 patch-basis experiments pooled, keep all | 120,000 | 2.5e-05 | 1.2e-03 |
 | d=7, one round count, 2 patch-basis experiments pooled, keep all | 30,000 | 1.0e-04 | 1.4e-03 |
 
-Pooling assumes the pooled experiments are exchangeable, which is what RQ3 tests; report pooled guarantees only with that assumption stated.
+Pooling assumes the pooled experiments are exchangeable, which is what the shift study tests; report pooled guarantees only with that assumption stated.

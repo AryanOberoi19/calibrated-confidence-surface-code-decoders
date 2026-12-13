@@ -2,7 +2,7 @@
 
 ## Logical-gap precondition
 
-Each error component that flips the observable must touch at most one detector (spec section 8.3).
+Each error component that flips the observable must touch at most one detector.
 
 | DEM source | Distinct DEMs checked | Observable-flipping components | Components violating |
 |---|---|---|---|

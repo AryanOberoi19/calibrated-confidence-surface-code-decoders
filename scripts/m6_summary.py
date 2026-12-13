@@ -1,4 +1,4 @@
-"""Summarise M6: early abort learned by Q-iteration and certified by Learn-then-Test (spec section 8.8).
+"""Summarise M6: early abort learned by Q-iteration and certified by Learn-then-Test.
 
     python scripts/m6_summary.py
 Reads results/m6_early_abort.csv, m6_policies.csv, m6_qcheck.csv, m6_drift.csv (if present; scripts/m6_drift.py),
@@ -60,7 +60,7 @@ def drift_section(L):
     m5 = pd.read_csv(RES / "m5_drift.csv")
     m5 = m5[(m5.method == "mwpm_gap") & (m5.prior == "rl") & (m5.transfer == "threshold")
             & m5.rounds.isin(dr.rounds.unique())]
-    L += ["## Under shift (RQ3 for policies)", "",
+    L += ["## Under shift (policies)", "",
           "Policy certified on the source (Train, Calibrate), played unchanged on the target's Test split, with the "
           "source's bin edges. Each cell: share of certified pairs whose target Test error significantly exceeds alpha, "
           "then the number of certified pairs; early abort first, the static thresholds of M5 (threshold transfer, same "

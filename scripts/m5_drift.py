@@ -1,9 +1,9 @@
-"""M5 / RQ3: does a certified abort threshold (and a fitted calibrator) survive a shift from source to target?
+"""M5: does a certified abort threshold (and a fitted calibrator) survive a shift from source to target?
 
 Scores: the MWPM gap under both priors; under the RL prior also the belief-matching gap and, at d = 3, the
 learned decoder's |logit| (on the experiments their caches cover; scripts/m2_belief_gap.py, scripts/m3_learned.py). For every (source, target) pair: fit calibrators on the source Train split,
 select the threshold with Learn-then-Test on the source Calibrate split (delta = 0.05), then measure it on the
-target's Test split. Shift axes (spec 8.7):
+target's Test split. Shift axes:
 
   same      source = target (the in-distribution reference, as in M4)
   patch     another patch, same distance, basis and round count (all ordered pairs)

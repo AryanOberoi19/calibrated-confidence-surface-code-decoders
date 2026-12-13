@@ -1,4 +1,4 @@
-"""Summarise M4: calibration on Test (RQ1) and certified thresholds against uncertified rules (RQ2).
+"""Summarise M4: calibration on Test and certified thresholds against uncertified rules.
 
     python scripts/m4_summary.py
 Reads results/m4_calibration.csv and results/m4_guarantees.csv; writes results/m4_summary.md and two figures
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from qeccal import plotting  # noqa: E402
 from qeccal.calibration import CALIBRATORS, error_vs_discard, reliability  # noqa: E402
-from qeccal.data import get_experiment, list_experiments, split_indices  # noqa: E402
+from qeccal.data import list_experiments, split_indices  # noqa: E402
 from qeccal.calibration import score_from_q  # noqa: E402
 from qeccal.soft.cache import cache_path, load  # noqa: E402
 
@@ -52,7 +52,7 @@ def main():
          "thresholds selected on Calibrate (15,000), everything below measured on Test (15,000). "
          f"delta = {DELTA}. Per-experiment rows: `results/m4_calibration.csv`, `results/m4_guarantees.csv`.", ""]
 
-    # --- RQ1: calibration on Test ----------------------------------------------------
+    # --- calibration on Test ----------------------------------------------------
     L += ["## Calibration on Test (MWPM gap)", "",
           f"Mean over experiments at r in {MID}; ECE over 10 equal-mass bins, x1000. NLL in nats per shot.", "",
           "| Prior | Calibrator | ECE d=3 | ECE d=5 | ECE d=7 | NLL d=3 | NLL d=5 | NLL d=7 |", "|---|---|---|---|---|---|---|---|"]
@@ -88,7 +88,7 @@ def main():
                          f"{1000 * mean('isotonic', 'ece'):.3f} | {mean('raw', 'nll'):.5f} | {mean('platt', 'nll'):.5f} |")
     L += ["", "ECE x1000.", ""]
 
-    # --- RQ2: guarantees on Test -------------------------------------------------------
+    # --- guarantees on Test -------------------------------------------------------
     alphas = sorted({r["alpha"] for r in g})
     L += ["## Abort thresholds on Test (MWPM gap, RL prior, all distances and round counts)", "",
           "Selected = the rule found a threshold (for Learn-then-Test: certified). Exceeds = Test error among kept "

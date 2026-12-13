@@ -1,7 +1,7 @@
 """Calibrated confidence and certified abort thresholds for surface-code decoders: interactive results.
 
 Run locally:  streamlit run app/streamlit_app.py
-Data: app/data/ (built by scripts/build_app_data.py) and results/*.csv (written by the milestone scripts).
+Data: app/data/ (built by scripts/build_app_data.py) and results/*.csv (written by the analysis scripts).
 """
 import json
 import pathlib
@@ -21,7 +21,7 @@ from qeccal.guarantees.ltt import KEEP_GRID, evaluate, learn_then_test, loosest_
 from qeccal.soft.gap import LogicalGap  # noqa: E402
 
 DATA, RES = APP / "data", REPO / "results"
-C = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]          # validated categorical palette (same as the report)
+C = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]          # categorical palette of qeccal.plotting
 GREY = "#898781"
 RULES = {"ltt": ("Learn-then-Test (certified)", C[0]), "plugin": ("Plug-in on Calibrate", C[1]),
          "naive_raw": ("Trust raw q", C[2]), "naive_platt": ("Trust Platt-calibrated q", C[3])}
@@ -344,7 +344,7 @@ def drift():
     st.caption("Blue: the target's Test error is below α; orange: above (the promise failed on that target). "
                f"Empty cells: not certifiable on the source. {METHOD_NAME[method]}; δ = 0.05.")
 
-EA_RULES = {"static": ("Static threshold (M4)", C[1]), "final_only": ("Same keep rule, no abort", GREY),
+EA_RULES = {"static": ("Static threshold", C[1]), "final_only": ("Same keep rule, no abort", GREY),
             "early_abort": ("Early abort (Q-iteration)", C[0])}
 
 

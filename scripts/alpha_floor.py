@@ -1,4 +1,4 @@
-"""Smallest certifiable alpha (spec section 8.6) with the real Calibrate sizes from splits/splits_v1.json.
+"""Smallest certifiable alpha with the real Calibrate sizes from splits/splits_v1.json.
 
 With n kept Calibrate shots and e errors among them, a threshold is certified at level alpha when the
 binomial p-value P(Bin(n, alpha) <= e) is at most delta. The smallest such alpha is the one-sided
@@ -50,7 +50,7 @@ def main():
     for name, n in rows:
         e = round(n * TRUE_R)
         lines.append(f"| {name} | {n:,} | {upper(n, 0):.1e} | {upper(n, e):.1e} |")
-    lines += ["", "Pooling assumes the pooled experiments are exchangeable, which is what RQ3 tests; "
+    lines += ["", "Pooling assumes the pooled experiments are exchangeable, which is what the shift study tests; "
               "report pooled guarantees only with that assumption stated."]
     out = REPO / "results" / "alpha_floor.md"
     out.write_text("\n".join(lines) + "\n")

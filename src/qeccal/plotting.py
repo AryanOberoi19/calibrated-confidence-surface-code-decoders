@@ -1,5 +1,4 @@
-"""Figure style shared with the report: palette validated for the light surface (dataviz validator), thin marks,
-recessive grid. Colour carries identity only with a legend or direct label next to it."""
+"""Shared figure style: a four-colour categorical palette, thin lines and a light grid."""
 import matplotlib as mpl
 INK, INK2, MUTED, GRID, AXIS = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 C = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]   # validated categorical order (light, white surface)

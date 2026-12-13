@@ -1,4 +1,4 @@
-"""Statistical baselines for certified thresholds (plan A5), checked on hand-computed cases.
+"""Statistical baselines for certified thresholds, checked on hand-computed cases.
 
 Three thresholds keeping 20%, 60% and 100% of 1,000 Calibrate shots; alpha = 0.1, delta = 0.1, so the start
 rule admits all three (m = 3), Bonferroni tests each at 0.1 / 3 and SGR runs ceil(log2 3) = 2 steps at 0.1 / 2.

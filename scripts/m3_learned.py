@@ -1,4 +1,4 @@
-"""M3: a small learned decoder at d = 3 (spec section 8.3), trained in two stages and then run on every shot.
+"""M3: a small learned decoder at d = 3, trained in two stages and then run on every shot.
 
   pretrain   shots simulated from each experiment's RL-optimized DEM (Stim), fresh every step
   finetune   hardware shots from the Train split only: 15,000 of each experiment's 20,000 Train shots

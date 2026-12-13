@@ -1,4 +1,4 @@
-"""Validity of threshold rules over repeated calibration draws (arXiv v1 plan, task A4).
+"""Validity of threshold rules over repeated calibration draws.
 
 The guarantee of Learn-then-Test is a statement over the draw of the Calibrate set: P(R(lambda_hat) <= alpha)
 >= 1 - delta. To check it, a finite population of shots (with frozen scores, labels and Train thresholds) is

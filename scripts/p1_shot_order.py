@@ -1,4 +1,4 @@
-"""A2: does file order within an experiment carry structure? (arXiv v1 plan, task A2)
+"""Does file order within an experiment carry structure?
 
 For each of the 420 experiments, in file order:
   x1 = detection events per shot (row sum of the detection events)
@@ -13,8 +13,8 @@ rejections at 5%. Classification, fixed before the data were read:
   a test "rejects more often than chance" if its binomial p < 0.001; it "rejects widely" if BH rejects in >= 10%
   of experiments (>= 42).
   case 1  no test rejects more often than chance: no detectable order structure.
-  case 2  block heterogeneity or trend (x1 or x2) rejects widely: file order carries drift; A3 is a temporal test.
-  case 3  otherwise, if any test rejects more often than chance: serial correlation or bursts only; A4 adds a
+  case 2  block heterogeneity or trend (x1 or x2) rejects widely: file order carries drift; the blocked split (p2) is a temporal test.
+  case 3  otherwise, if any test rejects more often than chance: serial correlation or bursts only; the validity run (p3) adds a
           block bootstrap.
   The error rate is "reached" if a test on x2 rejects more often than chance; otherwise any structure found is
   reported as structure in the syndrome statistics that does not reach the error rate.
@@ -122,8 +122,8 @@ def summarize(n_total):
     reached = bool(chance[["bh_x2", "trend_x2", "lb_x2", "runs_x2"]].any())
     words = {1: "No test rejects more often than chance: no detectable order structure at 50,000 shots; consistent "
                 "with stationarity or with shuffled files.",
-             2: "Block heterogeneity or trend rejects widely: file order carries drift. A3 is read as a temporal test.",
-             3: "Only serial correlation or bursts reject more often than chance: A4 adds a block-bootstrap "
+             2: "Block heterogeneity or trend rejects widely: file order carries drift. The blocked split (p2) is read as a temporal test.",
+             3: "Only serial correlation or bursts reject more often than chance: the validity run (p3) adds a block-bootstrap "
                 "sensitivity analysis."}
     reach = ("A test on the decoder-error indicator (x2) rejects more often than chance, so the structure reaches "
              "the error rate." if reached else
@@ -138,7 +138,7 @@ def summarize(n_total):
                          "trend_x2 p<0.05": g.trend_x2.apply(lambda s: int((s < 0.05).sum())),
                          "ratio_x2 median": g.ratio_x2.median(), "x2_rate median": g.x2_rate.median()})
     by_d = df.groupby("distance")[TESTS].apply(lambda g: (g < 0.05).sum()).assign(experiments=df.groupby("distance").size())
-    lines = ["# A2: shot order and independence", "",
+    lines = ["# Shot order and independence", "",
              f"{n} experiments, {int(df.shots.iloc[0]):,} shots each, in file order. Method and classification rules: "
              "`scripts/p1_shot_order.py` (fixed before the data were read). x1 = detection events per shot; "
              "x2 = MWPM (RL prior) decoder-error indicator.", "",

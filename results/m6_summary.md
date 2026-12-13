@@ -70,7 +70,7 @@ Test shots, mid-run checkpoint. Spearman: rank correlation between the prefix ga
 | 7 | 10 | 5 | 0.29 | 0.50 |
 | 7 | 30 | 15 | 0.38 | 0.61 |
 | 7 | 50 | 25 | 0.40 | 0.65 |
-## Under shift (RQ3 for policies)
+## Under shift (policies)
 
 Policy certified on the source (Train, Calibrate), played unchanged on the target's Test split, with the source's bin edges. Each cell: share of certified pairs whose target Test error significantly exceeds alpha, then the number of certified pairs; early abort first, the static thresholds of M5 (threshold transfer, same round counts 10, 30, 50) second. Pairs sharing a source are not independent. Rows: `results/m6_drift.csv`.
 

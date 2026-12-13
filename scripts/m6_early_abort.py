@@ -1,4 +1,4 @@
-"""M6, step 2: early abort learned by Q-iteration and certified by Learn-then-Test (spec section 8.8).
+"""M6, step 2: early abort learned by Q-iteration and certified by Learn-then-Test.
 
 Per experiment (r in 10, 30, 50; MWPM gap, RL prior; prefix gaps from scripts/m6_prefix_gaps.py):
   * state bins from Train quantiles: 20 per checkpoint (prefix gap), 40 for the final gap;

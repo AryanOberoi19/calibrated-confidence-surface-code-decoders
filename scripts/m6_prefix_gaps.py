@@ -1,4 +1,4 @@
-"""M6, step 1: prefix gaps for early abort (spec section 8.8).
+"""M6, step 1: prefix gaps for early abort.
 
 For every experiment with r in 10, 30 and 50, decode the detection events measured after each checkpoint round
 t = 5, 10, ..., r - 5 under the prefix of the RL-prior DEM (qeccal.sequential.prefix), and store the prefix gap and
