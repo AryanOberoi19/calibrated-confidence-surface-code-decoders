@@ -1,1 +1,1 @@
-"""Small recurrent decoder: pre-training on Stim shots, fine-tuning on Train, MPS device handling."""
+"""Small recurrent decoder: input features and model (training: scripts/m3_learned.py)."""

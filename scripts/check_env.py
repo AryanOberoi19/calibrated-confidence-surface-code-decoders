@@ -12,7 +12,7 @@ import sys
 
 REQUIRED = ["stim", "pymatching", "sinter", "beliefmatching", "ldpc",
             "numpy", "scipy", "sklearn", "matplotlib", "torch"]
-OPTIONAL = ["tesseract_decoder"]
+OPTIONAL = []
 
 
 def version_of(name):

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pack the per-shot cache that scripts/reproduce_paper.sh reads (docs/reproduce.md), for the Zenodo deposit.
+# Pack the per-shot cache that scripts/reproduce_paper.sh reads (docs/reproduce.md), for distribution with a release.
 #
 #   bash scripts/make_cache_bundle.sh [out_dir]    # -> <out_dir>/qeccal-cache-<commit>.tar.gz and .sha256
 #

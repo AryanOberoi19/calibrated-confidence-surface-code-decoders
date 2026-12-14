@@ -42,12 +42,11 @@ Both scripts read the zip. After them, extract the zip into `data/raw/`; everyth
 | Decision | Value |
 |---|---|
 | r=13 | Held out. Every r=13 shot has the role `sanity`: decoder sanity checks only, never Calibrate or Test, because the RL-optimized prior was fitted on the 13-cycle data. Libra is also absent at r=1 and r=13. |
-| Fitted DEM | Google's shipped RL-optimized prior (`Experiment.dem("rl")`). We do not fit our own; the p_ij estimator is an optional stretch goal. Prior DEM: the shipped SI1000 DEM (`Experiment.dem("si1000")`). |
+| Fitted DEM | Google's shipped RL-optimized prior (`Experiment.dem("rl")`). We do not fit our own. Prior DEM: the shipped SI1000 DEM (`Experiment.dem("si1000")`). |
 | Split shares (Train / Calibrate / Test) | 40 / 30 / 30 per experiment (20,000 / 15,000 / 15,000 shots) |
 | Split method and seed | Seeded permutation per experiment, seed 20260924 combined with a hash of the experiment key (`qeccal.data.splits`). Manifest with per-experiment checksums: `splits/splits_v1.json` (`python scripts/make_splits.py`). |
 | Round counts | All 15 are loaded. r=13 is held out as above, and r=1 is excluded from per-cycle fits. Which round counts each analysis uses is stated in that analysis's script. |
 | Shift axes | Patch, basis and simulation → hardware. Acquisition order is dropped: no timestamps, and the README does not say that file order is time order. |
-| Wording | The code is the XZZX variant of the rotated surface code. |
 
 ## Split design: one three-way split, not cross-validation (added 11 December 2026)
 
@@ -57,7 +56,7 @@ Why the paper uses a single Train / Calibrate / Test split per experiment, and h
 - **Why not cross-validation.** K-fold cross-validation uses each shot both to choose and to test, which breaks the fixed-sequence argument. Cross-validation versions of conformal risk control exist (Cohen, Park, Simeone and Shamai, arXiv:2401.11974), but they bound the average risk and are motivated by small datasets. Here the target is a high-probability bound on the error rate among kept shots, with 50,000 shots per experiment.
 - **Why 40 / 30 / 30.** Train's size is set by the learned decoder (paper, Appendix B): 15,000 Train shots fine-tune it and the other 5,000, which it never sees, fit its calibrators and candidate thresholds. Every score uses the same split, so the scores are compared on the same shots. The 15,000 Calibrate shots limit what can be certified; `results/p7_budget.md` (paper, calibration budget) gives the labelled shots each target needs, which is what a larger Calibrate share would buy.
 - **How dependence on the split is checked.** (1) Bootstrap world: 2,000 calibration draws per (experiment, score, prior, alpha) cell, `scripts/p3_validity.py`, `results/p3_validity_bootstrap.csv`. (2) 200 repeated Calibrate / Test splits with Train fixed, `results/p3_validity_resplit.csv`, summarised in `results/p8_resplit_check.csv`. (3) Blocked split in file order, `scripts/p2_blocked_split.py`. (4) The preregistered r = 13 run on a fresh split (seed 20261117), `scripts/p6_confirmatory_r13.py`. Each of the 392 main experiments also has its own independently drawn split.
-- **Not done: redrawing Train as well.** The guarantee is conditional on Train, so it holds for any Train draw. A full three-way resplit would only show how the candidate grid and the kept fractions vary with the Train draw. It is cheap for the two gap scores (their scores are cached) and expensive for the learned decoder (one retraining per draw). Not run for v1.
+- **Not done: redrawing Train as well.** The guarantee is conditional on Train, so it holds for any Train draw. A full three-way resplit would only show how the candidate grid and the kept fractions vary with the Train draw. It is cheap for the two gap scores (their scores are cached) and expensive for the learned decoder (one retraining per draw). Not run.
 
 ## Observations from M1 (`results/m1_baselines.csv`)
 

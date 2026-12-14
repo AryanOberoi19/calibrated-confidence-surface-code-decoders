@@ -167,7 +167,7 @@ def main():
     ax.set_xscale("log")
     ax.set_xlabel("Target alpha")
     ax.set_ylabel("Experiments exceeding alpha on Test (%)")
-    ax.set_title("Does the promise hold?")
+    ax.set_title("Certified and uncertified rules on Test")
     ax = axes[1]
     styles = {3: ":", 5: "--", 7: "-"}                   # one hue (the Learn-then-Test colour); distance by line style
     for d in (3, 5, 7):

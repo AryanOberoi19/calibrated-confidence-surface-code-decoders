@@ -10,7 +10,7 @@ All share Learn-then-Test's start rule (ltt.start_keep): thresholds stricter tha
               Learn-then-Test paper) in place of the exact binomial tail.
 Shot-level functions return an index into keep_grid or None, like learn_then_test(...)[0]. The *_counts forms
 work on cumulative counts n[d, i], e[d, i] and return -1 for none; importing this module registers them in
-validity.RULES so the A4 harness can check them.
+validity.RULES so the validity harness (scripts/p3_validity.py) can check them.
 """
 from __future__ import annotations
 

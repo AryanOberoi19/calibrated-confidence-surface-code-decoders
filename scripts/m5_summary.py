@@ -1,4 +1,4 @@
-"""Summarise M5: how often a certified threshold, moved from source to target, breaks its promise.
+"""Summarise M5: how often a certified threshold, moved from source to target, fails on the target.
 
     python scripts/m5_summary.py
 Reads results/m5_drift.csv and results/m5_calibration.csv; writes results/m5_summary.md and three figures.
@@ -225,7 +225,7 @@ def main():
     cb = fig.colorbar(im, ax=axes, shrink=0.8, ticks=[-1, 0, 1])
     cb.ax.set_yticklabels(["0.1", "1", "10"])
     cb.set_label("Target Test error / alpha")
-    fig.text(0.45, -0.04, "alpha = 0.01, RL prior. Diagonal: same experiment. Above 1 (orange) = the promise failed on that target.",
+    fig.text(0.45, -0.04, "alpha = 0.01, RL prior. Diagonal: same experiment. Above 1 (orange) = the certificate failed on that target.",
              ha="center", fontsize=7, color=plotting.INK2)
     fig.savefig(RES / "m5_patch_matrix.png")
 

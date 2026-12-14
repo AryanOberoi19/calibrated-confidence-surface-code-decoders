@@ -1,4 +1,4 @@
-"""Calibrators recover known parameters; Learn-then-Test keeps its (1 - delta) promise in simulation."""
+"""Calibrators recover known parameters; Learn-then-Test keeps its (1 - delta) guarantee in simulation."""
 import numpy as np
 import pytest
 from scipy.special import expit

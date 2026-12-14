@@ -14,7 +14,7 @@ Answers these questions from the archive itself:
 Writes:
     docs/archive_README.txt   the archive's own README, verbatim
     docs/data_inventory.json  machine-readable inventory, one record per directory
-    docs/data_inventory.md    human summary to paste into docs/data.md
+    docs/data_inventory.md    human-readable summary (summarised in docs/data.md)
 """
 import argparse
 import collections

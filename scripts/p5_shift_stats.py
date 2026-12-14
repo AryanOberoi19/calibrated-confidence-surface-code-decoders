@@ -9,8 +9,8 @@ sim; transfers threshold and keep_fraction), and the score caches for the exchan
 2. Per (score, prior, transfer, axis, alpha): a pair fails if Benjamini-Hochberg at 5% rejects it within that
    group. Share of failing pairs with a 90% two-way cluster-bootstrap interval (2,000 resamples of source patches
    and target patches; one-way where source and target clusters coincide: same, basis, sim, pooled use the target
-   patch). Reference: the same statistic on the "same" axis. Wording: "fails" where the axis interval's lower end
-   is above the reference share; otherwise "not distinguishable".
+   patch). Reference: the same statistic on the "same" axis. An axis is said to fail where its interval's lower end
+   is above the reference share; otherwise it is "not distinguishable".
 3. Leave-one-source-cluster-out: the share recomputed (BH redone) without each source patch; the range is
    reported.
 4. Exchangeability, independent of any threshold: exchangeability_test (1,000 permutations) between Test shots of

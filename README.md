@@ -76,9 +76,8 @@ Code: MIT (`LICENSE`). Derived data and figures (`results/`, `splits/`, `app/dat
 docs/          environment, data, reproduction, the preregistration and its timestamp evidence
 data/raw/      the extracted Zenodo archive (git-ignored)
 splits/        committed split manifest (seed, shares, per-experiment checksums)
-src/qeccal/    data, dem, decoders, exact, soft, calibration, guarantees, learned, sequential
+src/qeccal/    data, soft, exact, calibration, guarantees, learned, sequential, shift, diagnostics
 scripts/       one script per figure or table; check_env, inspect_archive, m0_threshold
-notebooks/     exploration only, never load-bearing
 results/       committed metrics and figures
 app/           Streamlit web app and its data (docs/app.md)
 paper/         the paper (REVTeX), its claims table and generated numbers

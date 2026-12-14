@@ -32,8 +32,9 @@ Run it in a fresh clone: it rewrites files in `results/`, and it refuses to star
 | `m6` | `m6_early_abort.py`, `m6_drift.py`, `m6_summary.py` | early abort |
 | `p1` | `p1_shot_order.py`, `p1b_bitstring_blocks.py` | shot-order diagnostics |
 | `p2` to `p7` | `p2_blocked_split.py --split both`, `p3_validity.py`, `p4_baselines.py`, `p5_shift_stats.py`, `p6_confirmatory_r13.py --run`, `p7_budget.py` | robustness analyses, confirmatory run, calibration budget |
-| `p8` | `p8_paper_extras.py` | numbers the paper quotes from the summaries (paired differences, intervals, resplit check, early-abort gain, decoder check), recomputed from the result files |
-| `figs` | `paper_figures.py` | the three paper figures in `paper/figs/`, drawn from the result files (not compared; regenerated) |
+| `p8` | `p8_paper_extras.py` | numbers the paper quotes from the summaries (paired differences, intervals, resplit check, early-abort gain, decoder check, scores compared, exact posterior at r = 1, grid sensitivity), recomputed from the result files |
+| `p9` | `p9_reliability.py` | binned Test reliability for the paper's reliability figure |
+| `figs` | `paper_figures.py` | the four paper figures in `paper/figs/`, drawn from the result files (not compared; regenerated) |
 
 `p6_confirmatory_r13.py` refuses to overwrite its outputs (the preregistered run is done once), so the script removes them before rerunning it; the rerun uses the same frozen code and seed and must give the same files.
 

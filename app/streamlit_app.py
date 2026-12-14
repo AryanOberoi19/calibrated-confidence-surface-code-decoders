@@ -341,7 +341,7 @@ def drift():
     fig.update_xaxes(title="Target patch (Test)")
     fig.update_yaxes(title="Source patch (certified on)", autorange="reversed")
     st.plotly_chart(fig_layout(fig, 480), width="stretch")
-    st.caption("Blue: the target's Test error is below α; orange: above (the promise failed on that target). "
+    st.caption("Blue: the target's Test error is below α; orange: above (the certificate failed on that target). "
                f"Empty cells: not certifiable on the source. {METHOD_NAME[method]}; δ = 0.05.")
 
 EA_RULES = {"static": ("Static threshold", C[1]), "final_only": ("Same keep rule, no abort", GREY),
@@ -349,17 +349,7 @@ EA_RULES = {"static": ("Static threshold", C[1]), "final_only": ("Same keep rule
 
 
 def early_abort():
-    '''
-    st.markdown(
-        "**Extension (reinforcement learning).** The thresholds above decide after the last round, so a shot that will "
-        "be discarded still uses the whole run. Here the decision is taken every 5 rounds, from the **prefix gap** "
-        "(the logical gap of the rounds measured so far). Abort-or-continue is an optimal-stopping MDP: state = "
-        "(checkpoint, prefix-gap bin), abort is worth 0, continuing costs ρ per round, and a shot that reaches the end is "
-        "kept if its final gap clears a threshold. The policy maximises kept shots per round of hardware time "
-        "(Dinkelbach's method on ρ) and is learned by Q-iteration on logged Train shots: aborting does not change "
-        "what the qubits did, so every recorded shot shows where continuing would have led. Learn-then-Test then "
-        "certifies one policy per experiment on the Calibrate split, exactly as it certifies a threshold.")
-    '''
+    """Early-abort view (m6 results); not in the tab list."""
     ea = csv("m6_early_abort.csv")
     pol = csv("m6_policies.csv")
     alphas = sorted(ea.alpha.unique())

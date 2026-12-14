@@ -182,7 +182,7 @@ def main():
     ax.set_xlabel("rounds r")
     ax.set_ylabel("lift (1 = no information)")
     ax.set_ylim(0, 1)
-    ax.set_title("Does a low prefix gap flag a doomed shot?")
+    ax.set_title("Prefix gap as an early signal of the final decision")
     ax.legend(loc="lower right")
     fig.tight_layout()
     fig.savefig(RES / "m6_gain.png")
