@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or its results, please cite it as below."
-title: "Calibrated confidence and certified abort thresholds for surface-code decoders on Google's Willow data"
+title: "Certified postselection in surface-code memory experiments on a superconducting quantum processor: finite-sample error-rate guarantees and their transfer limits"
 type: software
 license: MIT
 authors:

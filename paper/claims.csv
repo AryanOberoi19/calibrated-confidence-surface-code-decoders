@@ -23,7 +23,7 @@ eceIsoSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' an
 ltSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
 ltExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
 plugSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
 plugExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -39,7 +39,7 @@ plattKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
 ltExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
 plugSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
 plugExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -55,7 +55,7 @@ plattKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
 ltExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
 plugSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
 plugExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -71,7 +71,7 @@ plattKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
 ltExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
 plugSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
 plugExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -87,7 +87,7 @@ plattKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
 ltExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,test_n,mean,,1/15000,{:.2f},"sec5 C2 table (Test shots kept / 15,000)"
+ltKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
 plugSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
 plugExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
