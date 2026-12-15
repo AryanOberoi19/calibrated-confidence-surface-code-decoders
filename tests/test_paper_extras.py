@@ -129,6 +129,19 @@ def test_early_abort_gain_matches_m6_summary():
     assert n > 20
 
 
+def test_early_abort_keep_ratio_recomputed():
+    df = pd.read_csv(RES / "m6_early_abort.csv")
+    s = df[(df.rule == "static") & (df.certified == 1)].set_index(["key", "alpha"]).keep
+    e = df[(df.rule == "early_abort") & (df.certified == 1)].set_index(["key", "alpha"]).keep
+    both = pd.concat({"s": s, "e": e}, axis=1, join="inner").reset_index()
+    both = both.merge(df[["key", "distance", "rounds"]].drop_duplicates(), on="key")
+    want = (both.e / both.s).groupby([both.distance, both.rounds, both.alpha]).median()
+    out = pd.read_csv(RES / "p8_early_abort_gain.csv").dropna(subset=["keep_es"])
+    assert len(out) == len(want)
+    for r in out.itertuples():
+        assert abs(r.keep_es - want[(r.distance, r.rounds, r.alpha)]) < 1e-12
+
+
 def test_m6_informativeness_matches_m6_summary():
     out = pd.read_csv(RES / "m6_informativeness.csv")
     got = {(int(r.distance), int(r.rounds)): (int(r.t), f"{r.spearman:.2f}", f"{r.lift:.2f}") for r in out.itertuples()}

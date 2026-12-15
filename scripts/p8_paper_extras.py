@@ -16,7 +16,9 @@ against that summary.
    committed split's exceed and significant shares lie inside the 5th-95th percentile range of the 200 resplits.
 5. Early-abort gain (results/m6_early_abort.csv): per (distance, rounds, alpha), the median ratio of kept Test
    shots per round of hardware time, early abort over the static rule (E/S) and over the final-only ablation (E/F),
-   over experiments where both rules certify, as in m6_summary.md.
+   over experiments where both rules certify, as in m6_summary.md; the share of attempts that early abort ends
+   early; and the median ratio of kept Test shots per attempt, early abort over the static rule, on the same
+   experiments (keep_es, not in the summary; the test recomputes it directly).
 6. Logical error per cycle (results/m1_baselines.csv) of our uncorrelated and correlated PyMatching and of
    Google's correlated matching, mean over patch-basis fits as in m1_summary.md, with the excess over Google's
    (ratio minus one).
@@ -113,18 +115,19 @@ def resplit_check(agg: pd.DataFrame) -> tuple[int, int]:
 
 def early_abort_gain(df: pd.DataFrame) -> pd.DataFrame:
     piv = df.pivot_table(index=["key", "distance", "rounds", "alpha"], columns="rule",
-                         values=["throughput", "certified", "aborted"]).reset_index()
+                         values=["throughput", "certified", "aborted", "keep"]).reset_index()
     rows = []
     for (d, r, a), g in piv.groupby([("distance", ""), ("rounds", ""), ("alpha", "")]):
         cert = {k: g[("certified", k)] == 1 for k in ("static", "final_only", "early_abort")}
         if not any(c.any() for c in cert.values()):
             continue
         bs, bf = g[cert["static"] & cert["early_abort"]], g[cert["final_only"] & cert["early_abort"]]
-        ratio = lambda b, k: (b[("throughput", "early_abort")] / b[("throughput", k)]).median() if len(b) else np.nan  # noqa: E731
+        ratio = lambda b, k, v="throughput": (b[(v, "early_abort")] / b[(v, k)]).median() if len(b) else np.nan  # noqa: E731
         e_c = g[cert["early_abort"]]
         rows.append({"distance": int(d), "rounds": int(r), "alpha": a, "experiments": len(g),
                      "n_both_static": len(bs), "es": ratio(bs, "static"), "n_both_final": len(bf), "ef": ratio(bf, "final_only"),
-                     "aborted": e_c[("aborted", "early_abort")].mean() if len(e_c) else np.nan})
+                     "aborted": e_c[("aborted", "early_abort")].mean() if len(e_c) else np.nan,
+                     "keep_es": ratio(bs, "static", "keep")})
     return pd.DataFrame(rows)
 
 

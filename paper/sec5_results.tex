@@ -30,6 +30,8 @@ Table~\ref{tab:ece} gives the calibration error of the MWPM gap on Test. The raw
 
 \subsection{Certified thresholds hold; uncertified rules do not}\label{sec:c2}
 
+Postselection on the gap is effective on these data. On Train shots under the RL-optimized prior, pooled over patches and bases, the error rate without postselection runs from \errNoPsMin\% at $d=7$, $r=1$ to \errNoPsMax\% at $d=3$, $r=250$, close to the 50\% of a guess. Discarding the 10\% of shots with the smallest gap (ties broken at random) lowers it at $r=10$ from \errNoPsDthree\% to \errTenDthree\% at $d=3$, from \errNoPsDfive\% to \errTenDfive\% at $d=5$ and from \errNoPsDseven\% to \errTenDseven\% at $d=7$.
+
 Table~\ref{tab:rules} compares the four rules on all \nExpMain{} experiments (MWPM gap, RL-optimized prior). Among the experiments where Learn-then-Test certified a threshold, the Test error among kept shots never significantly exceeded $\alpha$, at any of the five values. Trusting the raw probabilities fails badly: the rule selects a threshold in more experiments, and the Test error significantly exceeds $\alpha$ in \rawSigA\% to \rawSigE\% of them. The plug-in rule, which takes no statistical margin, exceeds $\alpha$ in \plugExcC\% of its selected experiments at $\alpha=10^{-2}$ and significantly so in up to \plugSigA\% (at $\alpha=10^{-3}$). Platt-calibrated probabilities do much better than raw ones but still exceed $\alpha$ significantly in up to \plattSigC\% of experiments.
 
 \begin{table*}[t]
@@ -112,9 +114,29 @@ The cause is visible without any threshold. The permutation test rejects equal e
 
 \subsection{Certified early abort}\label{sec:earesults}
 
-Over the \eaNExp{} experiments and five values of $\alpha$, early abort certified \eaCert{} (experiment, $\alpha$) cells, the final-only ablation \eaFinalCert{} and the static rule \eaStaticCert. The certified policies hold on Test: \eaExc{} of the \eaCert{} exceeded $\alpha$ and none did so significantly. Recomputing the Q-tables by sample-by-sample Q-learning gives the same decisions in \eaQSame{} of \eaQN{} experiments.
+Over the \eaNExp{} experiments and five values of $\alpha$, early abort certified \eaCert{} (experiment, $\alpha$) cells, the final-only ablation \eaFinalCert{} and the static rule \eaStaticCert. The certified policies hold on Test: \eaExc{} of the \eaCert{} exceeded $\alpha$ and none did so significantly. Recomputing the Q-tables by sample-by-sample Q-learning~\cite{watkins1992} gives the same decisions in \eaQSame{} of \eaQN{} experiments.
 
-Aborting early pays only at $d=3$. There the median ratio of kept shots per round of device time to the static rule is \eaGainTenMin{} to \eaGainTenMax{} at 10 rounds for $\alpha\le10^{-2}$ and \eaGainLongMin{} to \eaGainLongMax{} at 30 and 50 rounds. At $d=5$ and $d=7$ the policies keep no more shots per round than the final-only ablation (median ratio at most \eaFinalOnlyMax), so where they beat the static rule there, the cause is the finer set of keep thresholds (up to 40 final-gap bins against 20 keep fractions), not the abort. The prefix gap explains the difference. On Test shots at the middle checkpoint of a run, its rank correlation with the final gap is \infoSpearDthreeMin{} to \infoSpearDthreeMax{} at $d=3$ but \infoSpearDsevenMin{} to \infoSpearDsevenMax{} at $d=7$, and a shot in the lowest fifth of prefix gaps is kept by a rule that keeps the top fifth of final gaps \infoLiftDthreeMin{} to \infoLiftDthreeMax{} times as often as an average shot at $d=3$, against \infoLiftDsevenMin{} to \infoLiftDsevenMax{} times at $d=7$: at larger distance, a poor start says little about the end of a run.
+\begin{table}[tb]
+\caption{\label{tab:ea}Early abort at $d=3$ (MWPM gap, RL-optimized prior, \eaTn{} experiments per row; rows where no rule certifies are left out). Certified: experiments certified by the static rule (S), the final-only ablation (F) and early abort (E). Aborted: share of attempted Test shots that early abort ends before the last round, mean over the experiments it certifies. Kept per attempt and per round: median ratio of kept Test shots, early abort over the static rule (E/S) or over the ablation (E/F), over the experiments both certify.}
+\begin{ruledtabular}
+\begin{tabular}{rlccccc}
+ & & Certified & Aborted & Per attempt & \multicolumn{2}{c}{Per round}\\
+$r$ & $\alpha$ & S/F/E & (\%) & E/S & E/S & E/F\\
+\colrule
+10 & $3\times10^{-3}$ & \eaTAcs/\eaTAcf/\eaTAce & \eaTAab & \eaTAka & \eaTAes & \eaTAef\\
+10 & $10^{-2}$ & \eaTBcs/\eaTBcf/\eaTBce & \eaTBab & \eaTBka & \eaTBes & \eaTBef\\
+10 & $3\times10^{-2}$ & \eaTCcs/\eaTCcf/\eaTCce & \eaTCab & \eaTCka & \eaTCes & \eaTCef\\
+10 & $10^{-1}$ & \eaTDcs/\eaTDcf/\eaTDce & \eaTDab & \eaTDka & \eaTDes & \eaTDef\\
+30 & $3\times10^{-2}$ & \eaTEcs/\eaTEcf/\eaTEce & \eaTEab & \eaTEka & \eaTEes & \eaTEef\\
+30 & $10^{-1}$ & \eaTFcs/\eaTFcf/\eaTFce & \eaTFab & \eaTFka & \eaTFes & \eaTFef\\
+50 & $10^{-1}$ & \eaTGcs/\eaTGcf/\eaTGce & \eaTGab & \eaTGka & \eaTGes & \eaTGef\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Aborting early pays only at $d=3$ (Table~\ref{tab:ea}). There the median ratio of kept shots per round of device time to the static rule is \eaGainTenMin{} to \eaGainTenMax{} at 10 rounds for $\alpha\le10^{-2}$ and \eaGainLongMin{} to \eaGainLongMax{} at 30 and 50 rounds. The saving comes at different costs. At 10 rounds and $\alpha\le10^{-2}$ the policies end \eaTBab--\eaTAab\% of attempts early and still keep as many shots per attempt as the static rule (median ratio \eaTAka{} and \eaTBka), so the saved device time is free. At 30 and 50 rounds, where they abort most attempts, they keep fewer shots per attempt (median ratio \eaKeepLongMin{} to \eaKeepLongMax) and more per round: early abort then trades kept shots for device time, which pays only where device time, not the number of attempts, is the limit.
+
+At $d=5$ and $d=7$ the policies keep no more shots per round than the final-only ablation (median ratio at most \eaFinalOnlyMax), so where they beat the static rule there, the cause is the finer set of keep thresholds (up to 40 final-gap bins against 20 keep fractions), not the abort. The prefix gap explains the difference. On Test shots at the middle checkpoint of a run, its rank correlation with the final gap is \infoSpearDthreeMin{} to \infoSpearDthreeMax{} at $d=3$ but \infoSpearDsevenMin{} to \infoSpearDsevenMax{} at $d=7$, and a shot in the lowest fifth of prefix gaps is kept by a rule that keeps the top fifth of final gaps \infoLiftDthreeMin{} to \infoLiftDthreeMax{} times as often as an average shot at $d=3$, against \infoLiftDsevenMin{} to \infoLiftDsevenMax{} times at $d=7$: at larger distance, a poor start says little about the end of a run.
 
 Moved to another experiment, certified policies fail about as often as static thresholds: at $\alpha=10^{-2}$, the share of certified pairs whose target Test error significantly exceeds $\alpha$, without correction for multiple pairs, is \eaShiftPatchC\% across patches, \eaShiftBasisC\% across bases, \eaShiftPooledC\% from pooled patches and \eaShiftSimC\% from simulation, against \staticShiftPatchC\%, \staticShiftBasisC\%, \staticShiftPooledC\% and \staticShiftSimC\% for static thresholds on the same round counts.
 
