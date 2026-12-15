@@ -1,6 +1,6 @@
-# qec-decoder-calibration
+# calibrated-confidence-surface-code-decoders
 
-Code and results for a study of decoder confidence and certified postselection on Google Quantum AI's public Willow surface-code data (420 memory experiments on the 105-qubit processor). Abort thresholds on a decoder's confidence score are chosen with Learn-then-Test, so that the logical error rate among kept shots is at most alpha with probability at least 1 - delta. The study tests that guarantee on held-out shots, measures what it costs in kept shots, and tests whether a certificate survives a move to another experiment. The paper is in `paper/` (arXiv link to follow).
+Code and results for a study of decoder confidence and certified postselection on Google Quantum AI's public Willow surface-code data (420 memory experiments on the 105-qubit processor). Abort thresholds on a decoder's confidence score are chosen with Learn-then-Test, so that the logical error rate among kept shots is at most alpha with probability at least 1 - delta. The study tests that guarantee on held-out shots, measures what it costs in kept shots, and tests whether a certificate survives a move to another experiment. It also learns early-abort policies from logged shots by Q-iteration and certifies them in the same way. The paper is in `paper/` (arXiv link to follow).
 
 **Live app:** https://calibrated-qec-decoders.streamlit.app
 
@@ -43,6 +43,7 @@ python scripts/m6_prefix_gaps.py               # m6: prefix gaps for early abort
 python scripts/m6_early_abort.py               # m6: policies (Q-iteration), Learn-then-Test, evaluation on Test
 python scripts/m6_drift.py                     # m6: certified policies under shift, as in m5 (~3 min)
 python scripts/m6_summary.py                   # m6 tables and figures -> results/
+python scripts/m6_informativeness.py           # m6: how much the prefix gap says about the final decision
 python scripts/build_app_data.py               # small committed data for the web app -> app/data/
 streamlit run app/streamlit_app.py             # web app (deployment: docs/app.md)
 python -m pytest -q

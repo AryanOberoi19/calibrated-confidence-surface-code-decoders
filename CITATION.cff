@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or its results, please cite it as below."
-title: "Certified postselection in surface-code memory experiments on a superconducting quantum processor: finite-sample error-rate guarantees and their transfer limits"
+title: "calibrated-confidence-surface-code-decoders"
+abstract: "Code, results and preregistration for the paper 'Certified postselection in surface-code memory experiments on a superconducting quantum processor: finite-sample error-rate guarantees and their transfer limits'."
 type: software
 license: MIT
 authors:
@@ -10,6 +11,8 @@ repository-code: "https://github.com/AryanOberoi19/calibrated-confidence-surface
 keywords:
   - quantum error correction
   - surface code
+  - postselection
+  - early abort
   - decoder calibration
   - Learn then Test
 references:

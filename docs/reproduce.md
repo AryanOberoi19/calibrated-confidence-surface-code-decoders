@@ -29,7 +29,7 @@ Run it in a fresh clone: it rewrites files in `results/`, and it refuses to star
 | `m1` | `m1_summary.py`, `alpha_floor.py`, `m2_summary.py` | `m1_summary.md`, `alpha_floor.md`, `m2_summary.md` |
 | `m4` | `m4_calibrate_certify.py`, `m4_grid_sensitivity.py`, `m4_summary.py` | calibration and certified thresholds |
 | `m5` | `m5_drift.py`, `m5_summary.py` | shift study |
-| `m6` | `m6_early_abort.py`, `m6_drift.py`, `m6_summary.py` | early abort |
+| `m6` | `m6_early_abort.py`, `m6_drift.py`, `m6_summary.py`, `m6_informativeness.py` | early abort |
 | `p1` | `p1_shot_order.py`, `p1b_bitstring_blocks.py` | shot-order diagnostics |
 | `p2` to `p7` | `p2_blocked_split.py --split both`, `p3_validity.py`, `p4_baselines.py`, `p5_shift_stats.py`, `p6_confirmatory_r13.py --run`, `p7_budget.py` | robustness analyses, confirmatory run, calibration budget |
 | `p8` | `p8_paper_extras.py` | numbers the paper quotes from the summaries (paired differences, intervals, resplit check, early-abort gain, decoder check, scores compared, exact posterior at r = 1, grid sensitivity), recomputed from the result files |

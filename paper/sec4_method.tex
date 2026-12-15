@@ -49,7 +49,7 @@ k\,n_{\mathrm{cal}}\ge\frac{\ln(1/\delta)}{-\ln(1-\alpha/2)}.
 \Pr\bigl[R(\hat\lambda)\le\alpha\bigr]\ge 1-\delta,
 \label{eq:guarantee}
 \end{equation}
-where the probability is over the Calibrate draw. The statement is per experiment. We use $\delta=0.05$ and $\alpha\in\{10^{-3},\,3\times10^{-3},\,10^{-2},\,3\times10^{-2},\,10^{-1}\}$. The certificate is computed on the raw score; recalibration is monotone and does not change which shots a threshold keeps, so calibration matters for reading the probabilities, not for the guarantee.
+where the probability is over the Calibrate draw. The statement is per experiment. We use $\delta=0.05$ and $\alpha\in\{10^{-3},\,3\times10^{-3},\,10^{-2},\,3\times10^{-2},\,10^{-1}\}$. With 15{,}000 Calibrate shots, no $\alpha$ below $1-\delta^{1/15000}\approx2\times10^{-4}$ can be certified, even if none of them is wrong. The certificate is computed on the raw score; recalibration is monotone and does not change which shots a threshold keeps, so calibration matters for reading the probabilities, not for the guarantee.
 
 \emph{Uncertified rules.} For comparison, the \emph{plug-in} rule selects the loosest threshold whose Calibrate error rate among kept shots is at most $\alpha$; the \emph{raw-$q$} and \emph{Platt-$q$} rules select the loosest threshold whose mean predicted error among kept Calibrate shots is at most $\alpha$, trusting the raw or the Platt-calibrated probabilities.
 
@@ -67,7 +67,7 @@ where the probability is over the Calibrate draw. The statement is per experimen
 
 \subsection{Shift protocol}\label{sec:shiftmethod}
 
-To test whether a certificate transfers, we certify a threshold on a source experiment's Calibrate split and measure it on a target experiment's Test split. The axes are: \emph{patch} (another patch at the same distance, basis and round count; all ordered pairs), \emph{basis} (same patch and round count, other basis), \emph{pooled} (all other patches of the same distance, basis and round count pooled as the source), and \emph{simulation} (shots simulated from the experiment's own DEM and decoded with it as the source). Source equal to target is the in-distribution reference. We use $r\in\{1,10,30,50\}$ and two ways of moving a threshold: the source's threshold $\lambda$ itself, or the source's certified keep fraction applied to the target's own unlabelled scores.
+To test whether a certificate transfers, we certify a threshold on a source experiment's Calibrate split and measure it on a target experiment's Test split. The axes are: \emph{patch} (another patch at the same distance, basis and round count; all ordered pairs), \emph{basis} (same patch and round count, other basis), \emph{pooled} (all other patches of the same distance, basis and round count pooled as the source), and \emph{simulation} (shots simulated from the experiment's own DEM and decoded with it as the source). Source equal to target is the in-distribution reference. We use $r\in\{1,10,30,50\}$ and two ways of moving a threshold: the source's threshold $\lambda$ itself, or the source's certified keep fraction applied to the target's own unlabelled scores. The protocol is run for the MWPM gap under both priors and, under the RL-optimized prior, for the belief-matching gap and the learned decoder on the experiments they cover; the simulation axis uses the MWPM gap only. Calibrators fitted on the source's Train split are also scored on the target's Test split.
 
 Pairs that share a source or a target are not independent, so we do not report raw failure counts. For each certified pair, with $n$ kept target Test shots of which $e$ are wrong, we test whether the target's error rate among kept shots exceeds $\alpha$ with the p-value
 \begin{equation}
@@ -79,6 +79,16 @@ reject at 5\% false-discovery rate with Benjamini--Hochberg~\cite{benjamini1995}
 \subsection{Calibration budget}\label{sec:budgetmethod}
 
 For each distance, round count and score we take the risk-versus-keep-fraction curve from Train shots pooled over patches and bases. For a target $\alpha$ and keep fraction $k$, the budget is the smallest number of labelled calibration shots for which a threshold with that true risk is certified with probability at least one half; the reported budget is the minimum over $k$. Where Train has no errors among kept shots, the zero-error bound gives a lower bound.
+
+\subsection{Certified early abort}\label{sec:eamethod}
+
+A threshold on the final gap decides after the last round. A shot that will be discarded can instead be aborted part-way through, which saves device time when shots are repeated. We treat the decision as optimal stopping and learn it from logged shots by Q-iteration, a batch reinforcement-learning method.
+
+\emph{Prefix gap.} A shot of an $r$-round run passes a checkpoint every five rounds before the last. At a checkpoint only the detectors measured so far are known, so the score is the logical gap of the measured detection events under the DEM restricted to them: an error mechanism keeps its measured detectors and is dropped if it has none.
+
+\emph{Decision problem.} The state is the checkpoint and the bin of the prefix gap, with up to 20 bins whose edges are Train quantiles. The actions are to abort, which ends the shot with reward 0, and to continue, which costs $\rho$ per round until the next checkpoint. A shot that reaches the end is kept, with reward 1, if its final gap lies in bin $j$ or above of up to 40 such bins, so $j$ plays the role of the static threshold. Because shots are repeated, the quantity to maximize is kept shots per round of device time; Dinkelbach's method finds it by solving the problem at cost $\rho$, setting $\rho$ to the rate of the policy found and repeating until $\rho$ stops changing. The horizon is finite, so one backward sweep of Q-iteration over the Train shots gives the exact Q-table of the binned problem; the Q-values are constrained to be non-decreasing in the gap bin. Aborting does not change what the qubits do, so every logged shot shows what would have followed had the policy continued: policies are learned on Train and evaluated exactly on other shots, with no simulator.
+
+\emph{Certificate.} Each keep bin $j$ gives one policy. Ordered from strict to loose by their Train keep fractions, the policies are tested by Learn-then-Test on Calibrate with the start rule, p-value and stopping rule of Sec.~\ref{sec:ltt}, so the selected policy carries the guarantee of Eq.~(\ref{eq:guarantee}). We compare it with the static rule and with a final-only ablation, the same keep thresholds without early abort, on the \eaNExp{} experiments with $r\in\{10,30,50\}$ (MWPM gap, RL-optimized prior), and measure kept Test shots per round used by all attempted Test shots.
 
 \subsection{Preregistered confirmatory analysis}\label{sec:confirm}
 

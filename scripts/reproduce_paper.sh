@@ -45,7 +45,7 @@ step_check_cache() {
 step_m1()  { run scripts/m1_summary.py; run scripts/alpha_floor.py; run scripts/m2_summary.py; }
 step_m4()  { run scripts/m4_calibrate_certify.py; run scripts/m4_grid_sensitivity.py; run scripts/m4_summary.py; }
 step_m5()  { run scripts/m5_drift.py; run scripts/m5_summary.py; }
-step_m6()  { run scripts/m6_early_abort.py; run scripts/m6_drift.py; run scripts/m6_summary.py; }
+step_m6()  { run scripts/m6_early_abort.py; run scripts/m6_drift.py; run scripts/m6_summary.py; run scripts/m6_informativeness.py; }
 step_p1()  { run scripts/p1_shot_order.py; run scripts/p1b_bitstring_blocks.py; }
 step_p2()  { run scripts/p2_blocked_split.py --split both; }
 step_p3()  { run scripts/p3_validity.py; }

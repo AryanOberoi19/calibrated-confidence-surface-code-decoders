@@ -23,7 +23,7 @@ eceIsoSiDseven,m4_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' an
 ltSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
 ltExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
+ltKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.001 and keep == keep,test_n,sum,,100/5880000,{:.1f},"sec5 C2 table (percent of all 392 x 15,000 Test shots kept; an uncertified experiment keeps none)"
 plugSelA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,,count,,,{},sec5 C2 table
 plugExcA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.001 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -39,7 +39,7 @@ plattKeptA,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
 ltExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
+ltKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.003 and keep == keep,test_n,sum,,100/5880000,{:.1f},"sec5 C2 table (percent of all 392 x 15,000 Test shots kept; an uncertified experiment keeps none)"
 plugSelB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,,count,,,{},sec5 C2 table
 plugExcB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.003 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -55,7 +55,7 @@ plattKeptB,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
 ltExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
+ltKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.01 and keep == keep,test_n,sum,,100/5880000,{:.1f},"sec5 C2 table (percent of all 392 x 15,000 Test shots kept; an uncertified experiment keeps none)"
 plugSelC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,,count,,,{},sec5 C2 table
 plugExcC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.01 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -71,7 +71,7 @@ plattKeptC,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
 ltExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
+ltKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.03 and keep == keep,test_n,sum,,100/5880000,{:.1f},"sec5 C2 table (percent of all 392 x 15,000 Test shots kept; an uncertified experiment keeps none)"
 plugSelD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,,count,,,{},sec5 C2 table
 plugExcD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.03 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -87,7 +87,7 @@ plattKeptD,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 
 ltSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
 ltExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 ltSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
-ltKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,test_n,mean,,100/15000,{:.1f},"sec5 C2 table (percent of the 15,000 Test shots kept)"
+ltKeptE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'ltt' and alpha == 0.1 and keep == keep,test_n,sum,,100/5880000,{:.1f},"sec5 C2 table (percent of all 392 x 15,000 Test shots kept; an uncertified experiment keeps none)"
 plugSelE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,,count,,,{},sec5 C2 table
 plugExcE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,exceed,mean,,100,{:.1f},sec5 C2 table
 plugSigE,m4_guarantees.csv,method == 'mwpm_gap' and prior == 'rl' and rule == 'plugin' and alpha == 0.1 and keep == keep,sig_exceed,mean,,100,{:.1f},sec5 C2 table
@@ -287,3 +287,40 @@ gridCertOneD,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step ==
 gridSigOneE,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.01 and alpha == 0.1,sig,sum,,,{:.0f},sec5 C2 grid
 gridCertOneE,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.01 and alpha == 0.1,certified,sum,,,{:.0f},sec5 C2 grid
 gridCertFiveE,p8_grid.csv,method == 'mwpm_gap' and prior == 'rl' and grid_step == 0.05 and alpha == 0.1,certified,sum,,,{:.0f},sec5 C2 grid
+shiftSiPatchE,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'si1000' and transfer == 'threshold' and axis == 'patch' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftSiBasisE,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'si1000' and transfer == 'threshold' and axis == 'basis' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftSiPooledE,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'si1000' and transfer == 'threshold' and axis == 'pooled' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftSiSimC,p8_shift_intervals.csv,study == 'p5' and method == 'mwpm_gap' and prior == 'si1000' and transfer == 'threshold' and axis == 'sim' and alpha == 0.01,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftBmPatchE,p8_shift_intervals.csv,study == 'p5' and method == 'bm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'patch' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftBmBasisE,p8_shift_intervals.csv,study == 'p5' and method == 'bm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'basis' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftBmPooledE,p8_shift_intervals.csv,study == 'p5' and method == 'bm_gap' and prior == 'rl' and transfer == 'threshold' and axis == 'pooled' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftNnPatchE,p8_shift_intervals.csv,study == 'p5' and method == 'nn' and prior == 'rl' and transfer == 'threshold' and axis == 'patch' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftNnBasisE,p8_shift_intervals.csv,study == 'p5' and method == 'nn' and prior == 'rl' and transfer == 'threshold' and axis == 'basis' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftNnPooledE,p8_shift_intervals.csv,study == 'p5' and method == 'nn' and prior == 'rl' and transfer == 'threshold' and axis == 'pooled' and alpha == 0.1,share,sum,,100,{:.1f},"sec5 C4 transfer, other prior or score"
+shiftNnBasisPairsE,p8_shift_intervals.csv,study == 'p5' and method == 'nn' and prior == 'rl' and transfer == 'threshold' and axis == 'basis' and alpha == 0.1,pairs,sum,,,{:.0f},"sec5 C4 transfer, other prior or score"
+calXferSame,m5_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and axis == 'same' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},"sec5 C4 calibrator moved with the threshold: target Test ECE x1000, mean over pairs"
+calXferPatch,m5_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and axis == 'patch' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},"sec5 C4 calibrator moved with the threshold: target Test ECE x1000, mean over pairs"
+calXferBasis,m5_calibration.csv,"method == 'mwpm_gap' and prior == 'rl' and calibrator == 'isotonic' and axis == 'basis' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},"sec5 C4 calibrator moved with the threshold: target Test ECE x1000, mean over pairs"
+calXferSimSi,m5_calibration.csv,"method == 'mwpm_gap' and prior == 'si1000' and calibrator == 'isotonic' and axis == 'sim' and distance == 3 and rounds in [10, 30, 50]",ece,mean,,1000,{:.1f},"sec5 C4 calibrator moved with the threshold: target Test ECE x1000, mean over pairs"
+eaNExp,m6_early_abort.csv,,key,nunique,,,{},sec5 early abort
+eaStaticCert,m6_early_abort.csv,rule == 'static' and certified == 1,,count,,,{},sec5 early abort
+eaFinalCert,m6_early_abort.csv,rule == 'final_only' and certified == 1,,count,,,{},sec5 early abort
+eaExc,m6_early_abort.csv,rule == 'early_abort' and certified == 1,exceed,sum,,,{:.0f},sec5 early abort
+eaQSame,m6_qcheck.csv,,same_decisions,sum,,,{:.0f},sec5 early abort: Q-learning check
+eaQN,m6_qcheck.csv,,key,nunique,,,{},sec5 early abort: Q-learning check
+eaShiftPatchC,m6_drift.csv,certified == 1 and axis == 'patch' and alpha == 0.01,sig_exceed,mean,,100,{:.0f},"sec5 early abort under shift: certified policies, share significantly above alpha"
+staticShiftPatchC,m5_drift.csv,"method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and alpha == 0.01 and rounds in [10, 30, 50] and axis == 'patch'",sig_exceed,mean,,100,{:.0f},sec5 early abort under shift: static thresholds on the same round counts
+eaShiftBasisC,m6_drift.csv,certified == 1 and axis == 'basis' and alpha == 0.01,sig_exceed,mean,,100,{:.0f},"sec5 early abort under shift: certified policies, share significantly above alpha"
+staticShiftBasisC,m5_drift.csv,"method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and alpha == 0.01 and rounds in [10, 30, 50] and axis == 'basis'",sig_exceed,mean,,100,{:.0f},sec5 early abort under shift: static thresholds on the same round counts
+eaShiftPooledC,m6_drift.csv,certified == 1 and axis == 'pooled' and alpha == 0.01,sig_exceed,mean,,100,{:.0f},"sec5 early abort under shift: certified policies, share significantly above alpha"
+staticShiftPooledC,m5_drift.csv,"method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and alpha == 0.01 and rounds in [10, 30, 50] and axis == 'pooled'",sig_exceed,mean,,100,{:.0f},sec5 early abort under shift: static thresholds on the same round counts
+eaShiftSimC,m6_drift.csv,certified == 1 and axis == 'sim' and alpha == 0.01,sig_exceed,mean,,100,{:.0f},"sec5 early abort under shift: certified policies, share significantly above alpha"
+staticShiftSimC,m5_drift.csv,"method == 'mwpm_gap' and prior == 'rl' and transfer == 'threshold' and certified == 1 and alpha == 0.01 and rounds in [10, 30, 50] and axis == 'sim'",sig_exceed,mean,,100,{:.0f},sec5 early abort under shift: static thresholds on the same round counts
+infoSpearDthreeMin,m6_informativeness.csv,distance == 3,spearman,min,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoSpearDthreeMax,m6_informativeness.csv,distance == 3,spearman,max,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoLiftDthreeMin,m6_informativeness.csv,distance == 3,lift,min,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoLiftDthreeMax,m6_informativeness.csv,distance == 3,lift,max,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoSpearDsevenMin,m6_informativeness.csv,distance == 7,spearman,min,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoSpearDsevenMax,m6_informativeness.csv,distance == 7,spearman,max,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoLiftDsevenMin,m6_informativeness.csv,distance == 7,lift,min,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision
+infoLiftDsevenMax,m6_informativeness.csv,distance == 7,lift,max,,,{:.2f},sec5 early abort: prefix gap at mid-run against the final decision

@@ -129,6 +129,18 @@ def test_early_abort_gain_matches_m6_summary():
     assert n > 20
 
 
+def test_m6_informativeness_matches_m6_summary():
+    out = pd.read_csv(RES / "m6_informativeness.csv")
+    got = {(int(r.distance), int(r.rounds)): (int(r.t), f"{r.spearman:.2f}", f"{r.lift:.2f}") for r in out.itertuples()}
+    n = 0
+    for _, cells in md_rows(RES / "m6_summary.md", "How much the prefix"):
+        if cells[0] == "d":
+            continue
+        assert got[(int(cells[0]), int(cells[1]))] == (int(cells[2]), cells[3], cells[4])
+        n += 1
+    assert n == 9
+
+
 # --- decoder check against Google's baselines ----------------------------------------------------------------------
 
 def test_eps_table_matches_m1_summary():
